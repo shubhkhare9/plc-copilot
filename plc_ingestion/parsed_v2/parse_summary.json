@@ -1,0 +1,69 @@
+{
+  "parser_version": "V2",
+  "schema_version": "plc-parsed/2.0",
+  "ingested_records": 7472,
+  "unique_records": 2836,
+  "output_records": 2836,
+  "records_by_source": {
+    "PLC-BEAD": 1427,
+    "Agents4PLC": 1409
+  },
+  "records_by_format": {
+    "st_program": 1419,
+    "documentation": 5,
+    "geb_graphical": 4,
+    "json_row": 1337,
+    "natural_language": 71
+  },
+  "status_counts": {
+    "ok": 1410,
+    "partial": 13,
+    "not_applicable": 1413
+  },
+  "pous": 4713,
+  "variables": 26074,
+  "pattern_instances": 230,
+  "call_edges": 9811,
+  "unresolved_user_calls": 249,
+  "validation": {
+    "schema_valid": 2836,
+    "schema_checked": 2836,
+    "end_keyword_agreement": {
+      "END_IF": "1406/1406",
+      "END_CASE": "1406/1406",
+      "END_FOR": "1406/1406",
+      "END_WHILE": "1406/1406",
+      "END_REPEAT": "1406/1406"
+    },
+    "round_trip_identical": 4698,
+    "round_trip_checked": 4698,
+    "graphs_with_equations": 4,
+    "graphs_total": 4
+  },
+  "agents4plc_profile": {
+    "rows": 4785,
+    "unique_rows": 1409,
+    "chars_per_row": {
+      "median": 43.0,
+      "max": 4330
+    },
+    "json_shapes": {
+      "dict": 4696,
+      "plain text": 89
+    },
+    "top_keys": {
+      "_unparsed_line": 4696
+    },
+    "rows_with_code_field": 89,
+    "unique_rows_that_are_programs": 1,
+    "stream_test_pous_found": 0
+  },
+  "milk": [
+    "image-only: no transcription folder found"
+  ],
+  "known_limitations": [
+    "Structured Text, GEB / PLCopen graphs, SMV (light) only; images are not parsed",
+    "No type checking or name resolution",
+    "Agents4PLC handling is content-based; see agents4plc_profile"
+  ]
+}

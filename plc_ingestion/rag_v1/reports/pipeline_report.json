@@ -1,0 +1,392 @@
+{
+  "deliverables": [
+    "RAG Pipeline V1.1",
+    "Baseline-vs-improved Retrieval Evaluation",
+    "Independent Holdout Evaluation"
+  ],
+  "existing_components_reused": {
+    "week10_vectors": 2556,
+    "retriever": "app/plc_semantic_search.py: dense cosine + BM25 reciprocal-rank fusion",
+    "week13_runtime_dense_search": "exact NumPy cosine (avoids FAISS runtime crash with this Python/embedding stack)",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "week9_engineering_extraction": "existing documentation_nlp outputs"
+  },
+  "corpus": {
+    "parsed_v2_records": 2836,
+    "parsed_v2_pous": 4713,
+    "parser_v2_summary_chunks": 11424,
+    "indexed_plc_code_chunks": 2916,
+    "week9_engineering_relationship_chunks": 4,
+    "engineering_entity_description_chunks": 90,
+    "local_source_file_references": 2845,
+    "total_chunks": 14451
+  },
+  "external_reference_summaries": [
+    {
+      "title": "CODESYS Standard Library — TON (Function Block)",
+      "source_url": "https://content.helpme-codesys.com/en/libs/Standard/3.5.22.0/Timer/TON.html"
+    },
+    {
+      "title": "PLCopen — IEC 61131-3 Programming Languages",
+      "source_url": "https://www.plcopen.org/standards/logic/iec-61131-3/"
+    },
+    {
+      "title": "SIMATIC S7-1200 Programmable Controller — System Manual, Timer instructions",
+      "source_url": "https://support.industry.siemens.com/cs/attachments/download/36932465/s71200_system_manual_en-US_en-US.pdf"
+    }
+  ],
+  "index": {
+    "backend": "faiss",
+    "vectors": 14451,
+    "supplemental_vectors_over_week10": 12124,
+    "dimensions": 384,
+    "maximum_model_tokens": 256,
+    "maximum_content_tokens": 254,
+    "chunks_over_model_token_limit": 0,
+    "files": [
+      "plc_chunks.jsonl",
+      "embedding_metadata.jsonl",
+      "embedding_vectors.npy",
+      "plc_chunks.faiss"
+    ]
+  },
+  "retrieval_evaluation": {
+    "dataset_size": 36,
+    "evaluated_questions": 36,
+    "k": 5,
+    "precision_at_5": 0.2888888888888889,
+    "recall_at_5": 0.7456018518518519,
+    "mrr": 0.9120370370370371,
+    "hit_rate_at_5": 0.9722222222222222,
+    "mean_latency_ms": 25.72861111111111,
+    "categories": {
+      "PLC code understanding": 6,
+      "Variable identification": 6,
+      "Timer and function block retrieval": 6,
+      "PLC documentation": 6,
+      "Industrial instrumentation and tags": 6,
+      "Questions requiring multiple sources": 6
+    },
+    "index_vector_count": 14451,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "retrieval": "dense cosine + BM25 reciprocal-rank fusion",
+    "judgment_method": "Manually specified source/phrase evidence for each question; chunk IDs resolved from the actual corpus and stored in evaluation_questions.jsonl. Multi-source cases require all listed evidence sources; Recall denominator is the number of relevant unique chunk IDs.",
+    "limitations": [
+      "Small single-project benchmark; labels reflect authored questions, not a blind reviewer study.",
+      "Retrieved chunks may contain evidence in duplicated source_refs; metrics count unique indexed chunk IDs.",
+      "No LLM answer quality metrics are claimed; answer generation is a separate optional layer."
+    ]
+  },
+  "baseline_evaluation": {
+    "dataset_size": 36,
+    "evaluated_questions": 36,
+    "k": 5,
+    "precision_at_5": 0.2777777777777778,
+    "recall_at_5": 0.6877314814814814,
+    "mrr": 0.8217592592592593,
+    "hit_rate_at_5": 0.9166666666666666,
+    "mean_latency_ms": 23.08972222222222,
+    "categories": {
+      "PLC code understanding": 6,
+      "Variable identification": 6,
+      "Timer and function block retrieval": 6,
+      "PLC documentation": 6,
+      "Industrial instrumentation and tags": 6,
+      "Questions requiring multiple sources": 6
+    },
+    "index_vector_count": 13128,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "retrieval": "dense cosine + BM25 reciprocal-rank fusion",
+    "judgment_method": "Manually specified source/phrase evidence for each question; chunk IDs resolved from the actual corpus and stored in evaluation_questions.jsonl. Multi-source cases require all listed evidence sources; Recall denominator is the number of relevant unique chunk IDs.",
+    "limitations": [
+      "Small single-project benchmark; labels reflect authored questions, not a blind reviewer study.",
+      "Retrieved chunks may contain evidence in duplicated source_refs; metrics count unique indexed chunk IDs.",
+      "No LLM answer quality metrics are claimed; answer generation is a separate optional layer."
+    ]
+  },
+  "independent_holdout": {
+    "dataset_size": 18,
+    "evaluated_questions": 18,
+    "k": 5,
+    "precision_at_5": 0.22222222222222224,
+    "recall_at_5": 0.7222222222222222,
+    "mrr": 0.6703703703703704,
+    "hit_rate_at_5": 0.8888888888888888,
+    "mean_latency_ms": 36.75888888888889,
+    "categories": {
+      "PLC code understanding": 3,
+      "Variable identification": 3,
+      "Timers and function blocks": 3,
+      "PLC documentation": 3,
+      "Industrial sensors and instrumentation": 3,
+      "Multi-source engineering questions": 3
+    },
+    "index_vector_count": 14451,
+    "method": "Independent question set authored after tuning; all expected evidence phrases were checked against current indexed source text before retrieval. Results were not used to tune ranking."
+  },
+  "workflow_checks": {
+    "question_count": 8,
+    "evidence_hit_rate": 1.0,
+    "all_evidence_sources_rate": 1.0,
+    "generation_statuses": {
+      "not_configured": 8
+    }
+  },
+  "sample_results": {
+    "high_retrieval_examples": [
+      {
+        "question_id": "RAGV1-01",
+        "question": "When does Motor_Control assign TRUE to Motor_1?",
+        "category": "PLC code understanding",
+        "relevant_chunk_ids": [
+          "chunk:3601c4774b0f20"
+        ],
+        "retrieved_chunk_ids": [
+          "chunk:3601c4774b0f20",
+          "chunk:2b1eeda0dd8479",
+          "chunk:f460e48b0df947",
+          "chunk:a291d784cdfbc13971",
+          "chunk:e1dfd136da4822db95"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_rate_at_5": 1,
+        "latency_ms": 193.28,
+        "top_results": [
+          {
+            "chunk_id": "chunk:3601c4774b0f20",
+            "source_file": "examples/Motor_Control.st",
+            "source_url": null,
+            "similarity": 0.5110341310501099,
+            "relevant": true
+          },
+          {
+            "chunk_id": "chunk:2b1eeda0dd8479",
+            "source_file": "examples/week9/Motor_Control.st",
+            "source_url": null,
+            "similarity": 0.5680807828903198,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:f460e48b0df947",
+            "source_file": "examples/week9/Motor_Control.st",
+            "source_url": null,
+            "similarity": 0.4987618029117584,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:a291d784cdfbc13971",
+            "source_file": "medium.jsonl#row4628",
+            "source_url": null,
+            "similarity": 0.4615975022315979,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:e1dfd136da4822db95",
+            "source_file": "medium.jsonl#row4628",
+            "source_url": null,
+            "similarity": 0.4589993357658386,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "question_id": "RAGV1-03",
+        "question": "What input and preset are passed to Run_Timer?",
+        "category": "PLC code understanding",
+        "relevant_chunk_ids": [
+          "chunk:3601c4774b0f20"
+        ],
+        "retrieved_chunk_ids": [
+          "chunk:3601c4774b0f20",
+          "chunk:cc30d6368ff9478998",
+          "chunk:8efba713a3a8b6",
+          "chunk:823ca98c2fe467",
+          "chunk:ad811d3fc9ba068578"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_rate_at_5": 1,
+        "latency_ms": 28.46,
+        "top_results": [
+          {
+            "chunk_id": "chunk:3601c4774b0f20",
+            "source_file": "examples/Motor_Control.st",
+            "source_url": null,
+            "similarity": 0.3964745104312897,
+            "relevant": true
+          },
+          {
+            "chunk_id": "chunk:cc30d6368ff9478998",
+            "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+            "source_url": "https://support.industry.siemens.com/cs/attachments/download/36932465/s71200_system_manual_en-US_en-US.pdf",
+            "similarity": 0.5186371803283691,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:8efba713a3a8b6",
+            "source_file": "Source/PLC_Programs/ACTUATOR_2P.ST",
+            "source_url": null,
+            "similarity": 0.467669278383255,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:823ca98c2fe467",
+            "source_file": "Source/PLC_Programs/M_D.ST",
+            "source_url": null,
+            "similarity": 0.4486583173274994,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:ad811d3fc9ba068578",
+            "source_file": "medium.jsonl#row2729",
+            "source_url": null,
+            "similarity": 0.4370479881763458,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "question_id": "RAGV1-04",
+        "question": "Which timer output is copied to Motor_Running?",
+        "category": "PLC code understanding",
+        "relevant_chunk_ids": [
+          "chunk:3601c4774b0f20"
+        ],
+        "retrieved_chunk_ids": [
+          "chunk:3601c4774b0f20",
+          "chunk:942e173f44a484",
+          "chunk:1bb33c8e6697ed",
+          "chunk:cc30d6368ff9478998",
+          "chunk:786ae63abef0dce508"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_rate_at_5": 1,
+        "latency_ms": 25.57,
+        "top_results": [
+          {
+            "chunk_id": "chunk:3601c4774b0f20",
+            "source_file": "examples/Motor_Control.st",
+            "source_url": null,
+            "similarity": 0.43239516019821167,
+            "relevant": true
+          },
+          {
+            "chunk_id": "chunk:942e173f44a484",
+            "source_file": "examples/week9/Motor_Control.st",
+            "source_url": null,
+            "similarity": 0.5551320910453796,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:1bb33c8e6697ed",
+            "source_file": "examples/week9/Motor_Control.st",
+            "source_url": null,
+            "similarity": 0.5267879366874695,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:cc30d6368ff9478998",
+            "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+            "source_url": "https://support.industry.siemens.com/cs/attachments/download/36932465/s71200_system_manual_en-US_en-US.pdf",
+            "similarity": 0.4230971932411194,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:786ae63abef0dce508",
+            "source_file": "medium.jsonl#row4628",
+            "source_url": null,
+            "similarity": 0.40380144119262695,
+            "relevant": false
+          }
+        ]
+      }
+    ],
+    "incorrect_examples": [
+      {
+        "question_id": "RAGV1-02",
+        "question": "Which branch assigns FALSE to the motor command?",
+        "category": "PLC code understanding",
+        "relevant_chunk_ids": [
+          "chunk:3601c4774b0f20"
+        ],
+        "retrieved_chunk_ids": [
+          "chunk:8814e9301f376e7fad",
+          "chunk:010fd9bdfd79f49b83",
+          "chunk:3c68d467cff89a",
+          "chunk:57dcacd59d6a52",
+          "chunk:a291d784cdfbc13971"
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit_rate_at_5": 0,
+        "latency_ms": 20.55,
+        "top_results": [
+          {
+            "chunk_id": "chunk:8814e9301f376e7fad",
+            "source_file": "medium.jsonl#row4202",
+            "source_url": null,
+            "similarity": 0.5057517290115356,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:010fd9bdfd79f49b83",
+            "source_file": "medium.jsonl#row4031",
+            "source_url": null,
+            "similarity": 0.4749559760093689,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:3c68d467cff89a",
+            "source_file": "examples/week9/Motor_Control.st",
+            "source_url": null,
+            "similarity": 0.5218977332115173,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:57dcacd59d6a52",
+            "source_file": "examples/week9/Motor_Control.st",
+            "source_url": null,
+            "similarity": 0.49434542655944824,
+            "relevant": false
+          },
+          {
+            "chunk_id": "chunk:a291d784cdfbc13971",
+            "source_file": "medium.jsonl#row4628",
+            "source_url": null,
+            "similarity": 0.5118697881698608,
+            "relevant": false
+          }
+        ]
+      }
+    ]
+  },
+  "generation": {
+    "implementation": "Optional OpenAI Responses API adapter with source-ID citations",
+    "api_key_configured": true,
+    "live_llm_test": {
+      "status": "api_error",
+      "provider": "OpenRouter",
+      "model": "google/gemma-4-31b-it:free",
+      "http_status": 429,
+      "error_code": "429",
+      "message": "Provider returned error; no answer was generated.",
+      "retrieved_evidence_passages": 5,
+      "answer_generated": false,
+      "successful_answer_previously_verified": true,
+      "previous_successful_model": "recursive/flint-v1.0:free"
+    },
+    "retrieval_without_key": "verified"
+  },
+  "limitations": [
+    "The development and holdout sets are small, manually authored question sets; the holdout has not been used for tuning.",
+    "The model is general-purpose and not trained specifically on PLC syntax.",
+    "PDF text extraction does not OCR scanned/image-only pages.",
+    "The live LLM path was not tested because no API key is configured."
+  ]
+}

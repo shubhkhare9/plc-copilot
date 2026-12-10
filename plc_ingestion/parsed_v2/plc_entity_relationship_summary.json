@@ -1,0 +1,31 @@
+{
+  "records": 2836,
+  "entities": 46041,
+  "relationships": 84654,
+  "entity_types": {
+    "PLCRecord": 2836,
+    "POU": 4713,
+    "Variable": 27942,
+    "CallTarget": 6980,
+    "Configuration": 738,
+    "Task": 738,
+    "ProgramInstance": 738,
+    "DataType": 1356
+  },
+  "relationship_types": {
+    "HAS_POU": 4713,
+    "HAS_VARIABLE": 27942,
+    "READS": 22535,
+    "WRITES": 13174,
+    "CALLS": 9811,
+    "HAS_CONFIGURATION": 738,
+    "HAS_TASK": 738,
+    "HAS_INSTANCE": 738,
+    "SCHEDULED_ON": 738,
+    "INSTANCE_OF": 738,
+    "DECLARES_TYPE": 1356,
+    "VARIABLE_TYPE": 1433
+  },
+  "entities_file": "plc_entities.jsonl",
+  "relationships_file": "plc_relationships.jsonl"
+}

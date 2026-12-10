@@ -1,0 +1,28 @@
+{
+  "schema_version": "plc-rag-index/1.0",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "vector_count": 17705,
+  "base_vector_count": 2482,
+  "reused_base_vector_count": 1133,
+  "supplemental_vector_count": 16572,
+  "max_model_tokens": 256,
+  "chunks_over_model_token_limit": 0,
+  "source_chunks_split_for_token_limit": 1487,
+  "new_split_chunks_embedded_this_run": 0,
+  "corpus_fingerprint": "99cd762e3ef77e4b47b1a6a69ef1526d0bd028c9c1e1415acb4a5650b76240db",
+  "backend": "faiss",
+  "similarity": "cosine via normalized vectors",
+  "base_index": "plc_ingestion/semantic_search (Week 10; reused vectors)",
+  "chunk_file": "plc_chunks.jsonl",
+  "metadata_file": "embedding_metadata.jsonl",
+  "vector_file": "embedding_vectors.npy",
+  "index_file": "plc_chunks.faiss",
+  "new_chunks_this_run": 0,
+  "sources_processed": [
+    "/Users/shubhkhare/Documents/PLC /plc_ingestion/parsed_v2/plc_parsed_v2.jsonl",
+    "/Users/shubhkhare/Documents/PLC /plc_ingestion/documentation_nlp/engineering_relationships.jsonl",
+    "/Users/shubhkhare/Documents/PLC /plc_ingestion/rag_v1/data/external",
+    "/Users/shubhkhare/Documents/PLC /plc_ingestion/rag_v1/data/acquired"
+  ]
+}

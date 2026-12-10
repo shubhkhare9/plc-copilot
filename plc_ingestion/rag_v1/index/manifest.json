@@ -1,0 +1,18 @@
+{
+  "schema_version": "plc-rag-index/1.0",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "vector_count": 2559,
+  "corpus_fingerprint": "5ea501c4ad459975dbef8ff81364c1236be975fcf8e0509893a5501ee62983b2",
+  "backend": "faiss",
+  "similarity": "cosine via normalized vectors",
+  "base_index": "plc_ingestion/semantic_search (Week 10; reused vectors)",
+  "chunk_file": "chunks.jsonl",
+  "metadata_file": "metadata.jsonl",
+  "vector_file": "vectors.npy",
+  "index_file": "index.faiss",
+  "new_chunks_this_run": 3,
+  "sources_processed": [
+    "/Users/shubhkhare/Documents/PLC /plc_ingestion/rag_v1/data/external"
+  ]
+}

@@ -1,0 +1,26 @@
+source,file,format,status,phase,code,line,message
+PLC-BEAD,Source/PLC_Programs/DT_TO_DATE.ST,st_program,partial,structure,missing_END_PROGRAM,10.0,PROGRAM program0 (line 10) has no END_PROGRAM
+PLC-BEAD,Source/PLC_Programs/ESR_MON_R4.ST,st_program,partial,structure,missing_END_VAR,216.0,VAR block starting at line 216 has no END_VAR
+PLC-BEAD,Source/PLC_Programs/LOWERCASE.ST,st_program,partial,statements,syntax_error,44.0,program0: expected ';' but found 'LOWERCASE'
+PLC-BEAD,Source/PLC_Programs/OCT_TO_BYTE.ST,st_program,partial,statements,syntax_error,42.0,program0: expected ';' but found 'OCT_TO_BYTE'
+PLC-BEAD,Source/PLC_Programs/OCT_TO_DWORD.ST,st_program,partial,statements,syntax_error,39.0,program0: expected ';' but found 'OCT_TO_DWORD'
+PLC-BEAD,Source/PLC_Programs/TELNET_PRINT.ST,st_program,partial,statements,syntax_error,212.0,TELNET_PRINT_Block: unexpected token '(' at start of statement
+PLC-BEAD,Source/GEB/Network_MB_SERVER/MB_SERVER.ST,st_program,partial,statements,syntax_error,376.0,MB_SERVER_Block: expected ';' but found '_cycle'
+PLC-BEAD,Source/GEB/building_ACTUATOR_PUMP/ACTUATOR_PUMP.ST,st_program,partial,statements,syntax_error,149.0,ACTUATOR_PUMP_Block: expected THEN but found '_CHAnge'
+PLC-BEAD,Source/GEB/building_ACTUATOR_PUMP/ACTUATOR_PUMP.ST,st_program,partial,statements,syntax_error,152.0,ACTUATOR_PUMP_Block: expected THEN but found '_CHAnge'
+PLC-BEAD,Source/GEB/building_ACTUATOR_PUMP/ACTUATOR_PUMP.ST,st_program,partial,statements,syntax_error,155.0,ACTUATOR_PUMP_Block: expected ')' but found '_CHAnge'
+PLC-BEAD,Source/GEB/building_TIMER_2/TIMER_2.ST,st_program,partial,statements,syntax_error,264.0,TIMER_2_Block: expected THEN but found '_check'
+PLC-BEAD,Source/GEB/building_TEMP_EXT/TEMP_EXT.ST,st_program,partial,statements,syntax_error,381.0,TEMP_EXT_Block: expected THEN but found '_run'
+PLC-BEAD,Source/GEB/building_BURNER/BURNER.ST,st_program,partial,statements,syntax_error,174.0,BURNER_Block: expected THEN but found '_CHAnge'
+PLC-BEAD,Source/GEB/building_BURNER/BURNER.ST,st_program,partial,statements,syntax_error,222.0,BURNER_Block: expected THEN but found '_CHAnge'
+PLC-BEAD,Source/GEB/building_BURNER/BURNER.ST,st_program,partial,statements,syntax_error,235.0,BURNER_Block: expected THEN but found '_CHAnge'
+PLC-BEAD,Source/GEB/building_BURNER/BURNER.ST,st_program,partial,statements,syntax_error,248.0,BURNER_Block: expected THEN but found '_CHAnge'
+PLC-BEAD,Source/GEB/building_BURNER/BURNER.ST,st_program,partial,statements,syntax_error,255.0,BURNER_Block: expected THEN but found '_CHAnge'
+PLC-BEAD,Source/GEB/building_BURNER/BURNER.ST,st_program,partial,statements,syntax_error,286.0,BURNER_Block: expected THEN but found '_CHAnge'
+PLC-BEAD,Source/GEB/building_BURNER/BURNER.ST,st_program,partial,statements,syntax_error,289.0,BURNER_Block: expected THEN but found '_CHAnge'
+PLC-BEAD,Source/GEB/sample_project/oscat/Network/MB_SERVER.ST,st_program,partial,statements,syntax_error,376.0,MB_SERVER_Block: expected ';' but found '_cycle'
+Agents4PLC,medium.jsonl#row3073,st_program,partial,structure,missing_END_FUNCTION_BLOCK,1.0,FUNCTION_BLOCK FB_ValueOut (line 1) has no END_FUNCTION_BLOCK
+Agents4PLC,medium.jsonl#row3073,st_program,partial,statements,syntax_error,1.0,"FB_ValueOut: expected ':=' or a call after nVAR_INPUT, found 'n'"
+Agents4PLC,medium.jsonl#row3073,st_program,partial,statements,syntax_error,1.0,"FB_ValueOut: expected ':=' or a call after n, found 'conf'"
+Agents4PLC,medium.jsonl#row3073,st_program,partial,statements,syntax_error,1.0,"FB_ValueOut: expected ':=' or a call after nEND_VAR, found 'nEND_FUNCTION_BLOCK'"
+Agents4PLC,medium.jsonl#row3073,st_program,partial,structure,many_unparsed_tokens,,5 of 24 tokens are outside any recognised block

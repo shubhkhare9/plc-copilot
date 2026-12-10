@@ -1,0 +1,838 @@
+{
+  "summary": {
+    "dataset_size": 36,
+    "evaluated_questions": 36,
+    "k": 5,
+    "precision_at_5": 0.2777777777777778,
+    "recall_at_5": 0.6877314814814814,
+    "mrr": 0.8217592592592593,
+    "hit_rate_at_5": 0.9166666666666666,
+    "mean_latency_ms": 23.08972222222222,
+    "categories": {
+      "PLC code understanding": 6,
+      "Variable identification": 6,
+      "Timer and function block retrieval": 6,
+      "PLC documentation": 6,
+      "Industrial instrumentation and tags": 6,
+      "Questions requiring multiple sources": 6
+    },
+    "index_vector_count": 13128,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "retrieval": "dense cosine + BM25 reciprocal-rank fusion",
+    "judgment_method": "Manually specified source/phrase evidence for each question; chunk IDs resolved from the actual corpus and stored in evaluation_questions.jsonl. Multi-source cases require all listed evidence sources; Recall denominator is the number of relevant unique chunk IDs.",
+    "limitations": [
+      "Small single-project benchmark; labels reflect authored questions, not a blind reviewer study.",
+      "Retrieved chunks may contain evidence in duplicated source_refs; metrics count unique indexed chunk IDs.",
+      "No LLM answer quality metrics are claimed; answer generation is a separate optional layer."
+    ]
+  },
+  "sample_queries": [
+    {
+      "question_id": "RAGV1-01",
+      "question": "When does Motor_Control assign TRUE to Motor_1?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:2b1eeda0dd8479",
+        "chunk:3601c4774b0f20",
+        "chunk:59a7c1732a3048",
+        "chunk:f460e48b0df947",
+        "chunk:66a9c1074ae841"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "hit_rate_at_5": 1,
+      "latency_ms": 178.72,
+      "top_results": [
+        {
+          "chunk_id": "chunk:2b1eeda0dd8479",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5680807828903198,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5110341310501099,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:59a7c1732a3048",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5643024444580078,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:f460e48b0df947",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.4987618029117584,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:66a9c1074ae841",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5754241347312927,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-02",
+      "question": "Which branch assigns FALSE to the motor command?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:3c68d467cff89a",
+        "chunk:57dcacd59d6a52",
+        "chunk:8814e9301f376e7fad",
+        "chunk:010fd9bdfd79f49b83",
+        "chunk:a291d784cdfbc13971"
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "hit_rate_at_5": 0,
+      "latency_ms": 19.25,
+      "top_results": [
+        {
+          "chunk_id": "chunk:3c68d467cff89a",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5218977332115173,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:57dcacd59d6a52",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.49434542655944824,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:8814e9301f376e7fad",
+          "source_file": "medium.jsonl#row4202",
+          "source_url": null,
+          "similarity": 0.5057517290115356,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:010fd9bdfd79f49b83",
+          "source_file": "medium.jsonl#row4031",
+          "source_url": null,
+          "similarity": 0.4749559760093689,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:a291d784cdfbc13971",
+          "source_file": "medium.jsonl#row4628",
+          "source_url": null,
+          "similarity": 0.5118697881698608,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-03",
+      "question": "What input and preset are passed to Run_Timer?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:600c5e8f3282bca2ea",
+        "chunk:8efba713a3a8b6",
+        "chunk:05073a8b6d6f04",
+        "chunk:823ca98c2fe467",
+        "chunk:ad811d3fc9ba068578"
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "hit_rate_at_5": 0,
+      "latency_ms": 22.31,
+      "top_results": [
+        {
+          "chunk_id": "chunk:600c5e8f3282bca2ea",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.5511854887008667,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:8efba713a3a8b6",
+          "source_file": "Source/PLC_Programs/ACTUATOR_2P.ST",
+          "source_url": null,
+          "similarity": 0.467669278383255,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:05073a8b6d6f04",
+          "source_file": "Source/PLC_Programs/FLOW_CONTROL.ST",
+          "source_url": null,
+          "similarity": 0.5204825401306152,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:823ca98c2fe467",
+          "source_file": "Source/PLC_Programs/M_D.ST",
+          "source_url": null,
+          "similarity": 0.4486583173274994,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:ad811d3fc9ba068578",
+          "source_file": "medium.jsonl#row2729",
+          "source_url": null,
+          "similarity": 0.4370479881763458,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-04",
+      "question": "Which timer output is copied to Motor_Running?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:942e173f44a484",
+        "chunk:1bb33c8e6697ed",
+        "chunk:3601c4774b0f20",
+        "chunk:600c5e8f3282bca2ea",
+        "chunk:6c155ae91a00f6a04a"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit_rate_at_5": 1,
+      "latency_ms": 18.0,
+      "top_results": [
+        {
+          "chunk_id": "chunk:942e173f44a484",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5551320910453796,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:1bb33c8e6697ed",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5267879366874695,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.43239516019821167,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:600c5e8f3282bca2ea",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.4420247972011566,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:6c155ae91a00f6a04a",
+          "source_file": "medium.jsonl#row1",
+          "source_url": null,
+          "similarity": 0.41224873065948486,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-05",
+      "question": "What conditions must hold for the start branch to set Motor_1?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:66a9c1074ae841",
+        "chunk:d9a26c1429a2e0",
+        "chunk:bedb38999e80b36f34",
+        "chunk:57dbf557ebeb53",
+        "chunk:31a711795a8f5d"
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "hit_rate_at_5": 0,
+      "latency_ms": 22.78,
+      "top_results": [
+        {
+          "chunk_id": "chunk:66a9c1074ae841",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.6062425971031189,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:d9a26c1429a2e0",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5188249349594116,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:bedb38999e80b36f34",
+          "source_file": "medium.jsonl#row4031",
+          "source_url": null,
+          "similarity": 0.4620341658592224,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:57dbf557ebeb53",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.49028176069259644,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:31a711795a8f5d",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.480441153049469,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-06",
+      "question": "Which variables are declared in the Motor_Control program?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:3601c4774b0f20",
+        "chunk:21105e402292fd",
+        "chunk:ed646ebdcc2994",
+        "chunk:73e1107ca8ecc7b9e1",
+        "chunk:8814e9301f376e7fad"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 23.58,
+      "top_results": [
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5391741991043091,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:21105e402292fd",
+          "source_file": "medium.jsonl#row4031",
+          "source_url": null,
+          "similarity": 0.4983583092689514,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:ed646ebdcc2994",
+          "source_file": "medium.jsonl#row1",
+          "source_url": null,
+          "similarity": 0.4957352876663208,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:73e1107ca8ecc7b9e1",
+          "source_file": "medium.jsonl#row3705",
+          "source_url": null,
+          "similarity": 0.49472564458847046,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:8814e9301f376e7fad",
+          "source_file": "medium.jsonl#row4202",
+          "source_url": null,
+          "similarity": 0.4870412349700928,
+          "relevant": false
+        }
+      ]
+    }
+  ],
+  "incorrect_examples": [
+    {
+      "question_id": "RAGV1-02",
+      "question": "Which branch assigns FALSE to the motor command?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:3c68d467cff89a",
+        "chunk:57dcacd59d6a52",
+        "chunk:8814e9301f376e7fad",
+        "chunk:010fd9bdfd79f49b83",
+        "chunk:a291d784cdfbc13971"
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "hit_rate_at_5": 0,
+      "latency_ms": 19.25,
+      "top_results": [
+        {
+          "chunk_id": "chunk:3c68d467cff89a",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5218977332115173,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:57dcacd59d6a52",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.49434542655944824,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:8814e9301f376e7fad",
+          "source_file": "medium.jsonl#row4202",
+          "source_url": null,
+          "similarity": 0.5057517290115356,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:010fd9bdfd79f49b83",
+          "source_file": "medium.jsonl#row4031",
+          "source_url": null,
+          "similarity": 0.4749559760093689,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:a291d784cdfbc13971",
+          "source_file": "medium.jsonl#row4628",
+          "source_url": null,
+          "similarity": 0.5118697881698608,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-03",
+      "question": "What input and preset are passed to Run_Timer?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:600c5e8f3282bca2ea",
+        "chunk:8efba713a3a8b6",
+        "chunk:05073a8b6d6f04",
+        "chunk:823ca98c2fe467",
+        "chunk:ad811d3fc9ba068578"
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "hit_rate_at_5": 0,
+      "latency_ms": 22.31,
+      "top_results": [
+        {
+          "chunk_id": "chunk:600c5e8f3282bca2ea",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.5511854887008667,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:8efba713a3a8b6",
+          "source_file": "Source/PLC_Programs/ACTUATOR_2P.ST",
+          "source_url": null,
+          "similarity": 0.467669278383255,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:05073a8b6d6f04",
+          "source_file": "Source/PLC_Programs/FLOW_CONTROL.ST",
+          "source_url": null,
+          "similarity": 0.5204825401306152,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:823ca98c2fe467",
+          "source_file": "Source/PLC_Programs/M_D.ST",
+          "source_url": null,
+          "similarity": 0.4486583173274994,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:ad811d3fc9ba068578",
+          "source_file": "medium.jsonl#row2729",
+          "source_url": null,
+          "similarity": 0.4370479881763458,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-05",
+      "question": "What conditions must hold for the start branch to set Motor_1?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:66a9c1074ae841",
+        "chunk:d9a26c1429a2e0",
+        "chunk:bedb38999e80b36f34",
+        "chunk:57dbf557ebeb53",
+        "chunk:31a711795a8f5d"
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "hit_rate_at_5": 0,
+      "latency_ms": 22.78,
+      "top_results": [
+        {
+          "chunk_id": "chunk:66a9c1074ae841",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.6062425971031189,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:d9a26c1429a2e0",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5188249349594116,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:bedb38999e80b36f34",
+          "source_file": "medium.jsonl#row4031",
+          "source_url": null,
+          "similarity": 0.4620341658592224,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:57dbf557ebeb53",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.49028176069259644,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:31a711795a8f5d",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.480441153049469,
+          "relevant": false
+        }
+      ]
+    }
+  ],
+  "high_retrieval_examples": [
+    {
+      "question_id": "RAGV1-01",
+      "question": "When does Motor_Control assign TRUE to Motor_1?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:2b1eeda0dd8479",
+        "chunk:3601c4774b0f20",
+        "chunk:59a7c1732a3048",
+        "chunk:f460e48b0df947",
+        "chunk:66a9c1074ae841"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "hit_rate_at_5": 1,
+      "latency_ms": 178.72,
+      "top_results": [
+        {
+          "chunk_id": "chunk:2b1eeda0dd8479",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5680807828903198,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5110341310501099,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:59a7c1732a3048",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5643024444580078,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:f460e48b0df947",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.4987618029117584,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:66a9c1074ae841",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5754241347312927,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-04",
+      "question": "Which timer output is copied to Motor_Running?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:942e173f44a484",
+        "chunk:1bb33c8e6697ed",
+        "chunk:3601c4774b0f20",
+        "chunk:600c5e8f3282bca2ea",
+        "chunk:6c155ae91a00f6a04a"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit_rate_at_5": 1,
+      "latency_ms": 18.0,
+      "top_results": [
+        {
+          "chunk_id": "chunk:942e173f44a484",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5551320910453796,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:1bb33c8e6697ed",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5267879366874695,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.43239516019821167,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:600c5e8f3282bca2ea",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.4420247972011566,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:6c155ae91a00f6a04a",
+          "source_file": "medium.jsonl#row1",
+          "source_url": null,
+          "similarity": 0.41224873065948486,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-06",
+      "question": "Which variables are declared in the Motor_Control program?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:3601c4774b0f20",
+        "chunk:21105e402292fd",
+        "chunk:ed646ebdcc2994",
+        "chunk:73e1107ca8ecc7b9e1",
+        "chunk:8814e9301f376e7fad"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 23.58,
+      "top_results": [
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.5391741991043091,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:21105e402292fd",
+          "source_file": "medium.jsonl#row4031",
+          "source_url": null,
+          "similarity": 0.4983583092689514,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:ed646ebdcc2994",
+          "source_file": "medium.jsonl#row1",
+          "source_url": null,
+          "similarity": 0.4957352876663208,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:73e1107ca8ecc7b9e1",
+          "source_file": "medium.jsonl#row3705",
+          "source_url": null,
+          "similarity": 0.49472564458847046,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:8814e9301f376e7fad",
+          "source_file": "medium.jsonl#row4202",
+          "source_url": null,
+          "similarity": 0.4870412349700928,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-07",
+      "question": "What is the declared type of Run_Timer?",
+      "category": "Variable identification",
+      "relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:600c5e8f3282bca2ea",
+        "chunk:3601c4774b0f20",
+        "chunk:8ecf14b8726162384d",
+        "chunk:f119fcef52d2a67a1b",
+        "chunk:4e704716ee3e7a"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "hit_rate_at_5": 1,
+      "latency_ms": 22.04,
+      "top_results": [
+        {
+          "chunk_id": "chunk:600c5e8f3282bca2ea",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.51632159948349,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.42908480763435364,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:8ecf14b8726162384d",
+          "source_file": "Source/GEB/building_TIMER_EXT/TIMER_EXT.ST",
+          "source_url": null,
+          "similarity": 0.5011066794395447,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:f119fcef52d2a67a1b",
+          "source_file": "Source/PLC_Programs/TIMER_EXT.ST",
+          "source_url": null,
+          "similarity": 0.5011066794395447,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:4e704716ee3e7a",
+          "source_file": "Source/PLC_Programs/TIMER_P4.ST",
+          "source_url": null,
+          "similarity": 0.49076980352401733,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-08",
+      "question": "What does FIT101 measure and what engineering range is listed?",
+      "category": "Variable identification",
+      "relevant_chunk_ids": [
+        "chunk:314b3030ad1c70",
+        "chunk:34574eea366b13",
+        "chunk:3784bbf22c1df9",
+        "chunk:481ec7ac1454d0",
+        "chunk:7c877df6352a28",
+        "chunk:d0d7feb2b671c9"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:34574eea366b13",
+        "chunk:314b3030ad1c70",
+        "chunk:20b503b90d318b",
+        "chunk:5672cdb9e8bb1a",
+        "chunk:0f76e50b90c52f"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.3333333333333333,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 15.41,
+      "top_results": [
+        {
+          "chunk_id": "chunk:34574eea366b13",
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "source_url": null,
+          "similarity": 0.5802809596061707,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:314b3030ad1c70",
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "source_url": null,
+          "similarity": 0.5661656856536865,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:20b503b90d318b",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.49288398027420044,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:5672cdb9e8bb1a",
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "source_url": null,
+          "similarity": 0.4684581160545349,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:0f76e50b90c52f",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_url": null,
+          "similarity": 0.6135976910591125,
+          "relevant": false
+        }
+      ]
+    }
+  ]
+}

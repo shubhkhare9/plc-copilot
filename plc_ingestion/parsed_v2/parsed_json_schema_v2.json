@@ -1,0 +1,482 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PLC Parsed JSON Representation V2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "source",
+    "origin",
+    "format",
+    "language",
+    "status",
+    "errors",
+    "warnings",
+    "summary",
+    "pous",
+    "types",
+    "configurations",
+    "global_variables"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "plc-parsed/2.0"
+    },
+    "record_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "file"
+      ],
+      "properties": {
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "row": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "extension": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duplicate_rows": {
+          "type": "integer"
+        }
+      }
+    },
+    "format": {
+      "enum": [
+        "st_program",
+        "st_declarations",
+        "st_fragment",
+        "st_expression",
+        "geb_graphical",
+        "plcopen_xml",
+        "smv_model",
+        "formal_spec",
+        "json_row",
+        "variable_table",
+        "natural_language",
+        "documentation",
+        "other"
+      ]
+    },
+    "language": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "partial",
+        "failed",
+        "not_applicable"
+      ]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "phase",
+          "code",
+          "message"
+        ],
+        "properties": {
+          "phase": {
+            "enum": [
+              "structure",
+              "statements",
+              "router"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "line": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "phase",
+          "code",
+          "message"
+        ],
+        "properties": {
+          "phase": {
+            "enum": [
+              "structure",
+              "statements",
+              "router"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "line": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object"
+    },
+    "pous": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "signature",
+          "body_language",
+          "lines",
+          "interface",
+          "variables",
+          "metrics",
+          "control_flow",
+          "calls",
+          "data_flow",
+          "unused_variables",
+          "patterns",
+          "body"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "PROGRAM",
+              "FUNCTION_BLOCK",
+              "FUNCTION"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "return_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "extends": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signature": {
+            "type": "string"
+          },
+          "body_language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lines": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "end": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "interface": {
+            "type": "object",
+            "required": [
+              "inputs",
+              "outputs",
+              "in_outs",
+              "locals",
+              "temps",
+              "externals"
+            ],
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "type",
+                "type_class",
+                "section",
+                "qualifiers"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "type_class": {
+                  "enum": [
+                    "elementary",
+                    "array",
+                    "string",
+                    "pointer",
+                    "struct",
+                    "enum",
+                    "standard_fb",
+                    "user_defined"
+                  ]
+                },
+                "section": {
+                  "type": "string"
+                },
+                "qualifiers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "initial": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "line": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "array_dims": {
+                  "type": "string"
+                },
+                "element_type": {
+                  "type": "string"
+                },
+                "string_length": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "loc": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "variables": {
+                "type": "integer"
+              },
+              "cyclomatic_complexity": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "control_flow": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "kind",
+                "count"
+              ],
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "fb_instance",
+                    "conversion",
+                    "standard_function",
+                    "user_function",
+                    "function_block",
+                    "block"
+                  ]
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "resolved": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "data_flow": {
+            "type": "object",
+            "required": [
+              "reads",
+              "writes"
+            ]
+          },
+          "unused_variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "patterns": {
+            "type": "object",
+            "required": [
+              "timers",
+              "counters",
+              "edge_detectors",
+              "bistables",
+              "state_machines",
+              "io_mapping",
+              "flags"
+            ]
+          },
+          "body": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "graph": {
+            "type": "object",
+            "required": [
+              "language",
+              "nodes",
+              "edges",
+              "equations"
+            ]
+          }
+        }
+      }
+    },
+    "types": {
+      "type": "array"
+    },
+    "configurations": {
+      "type": "array"
+    },
+    "global_variables": {
+      "type": "array"
+    },
+    "fragment": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "spec": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "text": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "row_metadata": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

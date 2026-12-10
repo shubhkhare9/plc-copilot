@@ -1,0 +1,16 @@
+{
+  "schema_version": "plc-semantic-index/1.0",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "vector_count": 2482,
+  "corpus_fingerprint": "6042cb5c888becdec196355b3a34f8745c189e0477420398e892e421619f13f7",
+  "backend": "numpy_exact",
+  "similarity": "cosine via L2-normalized vectors and inner product",
+  "chunk_file": "plc_chunks.jsonl",
+  "metadata_file": "embedding_metadata.jsonl",
+  "vector_file": "embedding_vectors.npy",
+  "index_file": null,
+  "faiss_available": false,
+  "max_model_tokens": 256,
+  "chunks_over_model_token_limit": 229
+}

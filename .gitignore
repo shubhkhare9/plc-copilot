@@ -1,0 +1,22 @@
+# Local Python environments and caches
+.venv/
+venv/
+.env
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local editor / OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Temporary outputs
+*.log
+*.tmp
+
+# Local datasets and user-created workspaces
+plc_ingestion/raw/
+plc_ingestion/workspaces/
+plc_ingestion/rag_v1/data/acquired/
+plc_ingestion/**/__pycache__/

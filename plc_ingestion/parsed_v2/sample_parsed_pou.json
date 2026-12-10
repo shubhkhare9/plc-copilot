@@ -1,0 +1,995 @@
+{
+  "record": {
+    "schema_version": "plc-parsed/2.0",
+    "record_id": "72283d661ea7261e",
+    "source": "PLC-BEAD",
+    "origin": {
+      "file": "Source/PLC_Programs/CSV_PARSER_FILE.ST",
+      "row": null,
+      "extension": ".st",
+      "duplicate_rows": 0
+    },
+    "format": "st_program",
+    "language": "ST",
+    "status": "ok",
+    "errors": [],
+    "warnings": [],
+    "summary": {
+      "pous": 3,
+      "types": 4,
+      "configurations": 1,
+      "variables": 42,
+      "statements": 97,
+      "loc": {
+        "total": 262,
+        "code": 217,
+        "comment": 9,
+        "blank": 36
+      },
+      "max_cyclomatic_complexity": 16,
+      "timers": 1,
+      "state_machines": 1
+    },
+    "types": [
+      {
+        "name": "oscat_FILE_SERVER_DATA",
+        "line": 2,
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "FILE_OPEN",
+            "type": "BOOL",
+            "initial": null,
+            "line": 3,
+            "description": null
+          },
+          {
+            "name": "FILENAME",
+            "type": "STRING",
+            "initial": null,
+            "line": 4,
+            "description": null
+          },
+          {
+            "name": "MODE",
+            "type": "BYTE",
+            "initial": null,
+            "line": 5,
+            "description": null
+          },
+          {
+            "name": "OFFSET",
+            "type": "UDINT",
+            "initial": null,
+            "line": 6,
+            "description": null
+          },
+          {
+            "name": "FILE_SIZE",
+            "type": "UDINT",
+            "initial": null,
+            "line": 7,
+            "description": null
+          },
+          {
+            "name": "AUTO_CLOSE",
+            "type": "TIME",
+            "initial": null,
+            "line": 8,
+            "description": null
+          },
+          {
+            "name": "ERROR",
+            "type": "BYTE",
+            "initial": null,
+            "line": 9,
+            "description": null
+          }
+        ]
+      },
+      {
+        "name": "oscat_arb_0_249",
+        "line": 14,
+        "kind": "array",
+        "definition": "ARRAY [0..249] OF BYTE"
+      },
+      {
+        "name": "oscat_NW_BUF_LONG",
+        "line": 18,
+        "kind": "array",
+        "definition": "ARRAY [0..4095] OF BYTE"
+      },
+      {
+        "name": "oscat_NETWORK_BUFFER",
+        "line": 19,
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "SIZE",
+            "type": "UINT",
+            "initial": null,
+            "line": 21,
+            "description": null
+          },
+          {
+            "name": "BUFFER",
+            "type": "oscat_NW_BUF_LONG",
+            "initial": null,
+            "line": 22,
+            "description": null
+          }
+        ]
+      }
+    ],
+    "configurations": [
+      {
+        "name": "Config0",
+        "line": 257,
+        "resources": [
+          {
+            "name": "Res0",
+            "on": "PLC"
+          }
+        ],
+        "tasks": [
+          {
+            "name": "task0",
+            "interval": "T#20ms",
+            "priority": "0"
+          }
+        ],
+        "program_instances": [
+          {
+            "name": "instance0",
+            "task": "task0",
+            "program": "program0"
+          }
+        ],
+        "global_variables": []
+      }
+    ],
+    "global_variables": [],
+    "fragment": null,
+    "spec": null,
+    "text": null,
+    "row_metadata": null
+  },
+  "pou": {
+    "kind": "FUNCTION_BLOCK",
+    "name": "FILE_BLOCK",
+    "return_type": null,
+    "extends": null,
+    "description": null,
+    "body_language": "ST",
+    "lines": {
+      "start": 26,
+      "end": 92
+    },
+    "signature": "FUNCTION_BLOCK FILE_BLOCK(IN POS: UDINT; OUT ERROR: BYTE; OUT DATA: BYTE; INOUT MODE: BYTE; INOUT FILENAME: STRING; INOUT FSD: oscat_FILE_SERVER_DATA; INOUT PT: oscat_NETWORK_BUFFER)",
+    "interface": {
+      "inputs": [
+        {
+          "name": "POS",
+          "type": "UDINT"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ERROR",
+          "type": "BYTE"
+        },
+        {
+          "name": "DATA",
+          "type": "BYTE"
+        }
+      ],
+      "in_outs": [
+        {
+          "name": "MODE",
+          "type": "BYTE"
+        },
+        {
+          "name": "FILENAME",
+          "type": "STRING"
+        },
+        {
+          "name": "FSD",
+          "type": "oscat_FILE_SERVER_DATA"
+        },
+        {
+          "name": "PT",
+          "type": "oscat_NETWORK_BUFFER"
+        }
+      ],
+      "locals": [
+        {
+          "name": "steppp",
+          "type": "INT"
+        },
+        {
+          "name": "i",
+          "type": "INT"
+        },
+        {
+          "name": "data_start",
+          "type": "UDINT"
+        },
+        {
+          "name": "data_stop",
+          "type": "UDINT"
+        }
+      ],
+      "temps": [],
+      "externals": []
+    },
+    "variables": [
+      {
+        "name": "MODE",
+        "type": "BYTE",
+        "type_class": "elementary",
+        "section": "VAR_IN_OUT",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 29
+      },
+      {
+        "name": "FILENAME",
+        "type": "STRING",
+        "type_class": "string",
+        "section": "VAR_IN_OUT",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 30
+      },
+      {
+        "name": "FSD",
+        "type": "oscat_FILE_SERVER_DATA",
+        "type_class": "user_defined",
+        "section": "VAR_IN_OUT",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 31
+      },
+      {
+        "name": "PT",
+        "type": "oscat_NETWORK_BUFFER",
+        "type_class": "user_defined",
+        "section": "VAR_IN_OUT",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 32
+      },
+      {
+        "name": "POS",
+        "type": "UDINT",
+        "type_class": "elementary",
+        "section": "VAR_INPUT",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 36
+      },
+      {
+        "name": "ERROR",
+        "type": "BYTE",
+        "type_class": "elementary",
+        "section": "VAR_OUTPUT",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 40
+      },
+      {
+        "name": "DATA",
+        "type": "BYTE",
+        "type_class": "elementary",
+        "section": "VAR_OUTPUT",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 41
+      },
+      {
+        "name": "steppp",
+        "type": "INT",
+        "type_class": "elementary",
+        "section": "VAR",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 45
+      },
+      {
+        "name": "i",
+        "type": "INT",
+        "type_class": "elementary",
+        "section": "VAR",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 46
+      },
+      {
+        "name": "data_start",
+        "type": "UDINT",
+        "type_class": "elementary",
+        "section": "VAR",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 47
+      },
+      {
+        "name": "data_stop",
+        "type": "UDINT",
+        "type_class": "elementary",
+        "section": "VAR",
+        "qualifiers": [],
+        "initial": null,
+        "address": null,
+        "description": null,
+        "line": 48
+      }
+    ],
+    "metrics": {
+      "loc": {
+        "total": 67,
+        "code": 52,
+        "comment": 9,
+        "blank": 6
+      },
+      "variables": 11,
+      "inputs": 1,
+      "outputs": 2,
+      "statements": 23,
+      "assignments": 18,
+      "calls": 2,
+      "cyclomatic_complexity": 8,
+      "max_nesting": 3,
+      "ast_nodes": 121
+    },
+    "control_flow": {
+      "if": 4,
+      "elsif": 1,
+      "else": 2,
+      "case": 1
+    },
+    "calls": [
+      {
+        "name": "UDINT_TO_INT",
+        "kind": "conversion",
+        "type": null,
+        "count": 1,
+        "resolved": true,
+        "resolved_in": "IEC standard"
+      },
+      {
+        "name": "UINT_TO_UDINT",
+        "kind": "conversion",
+        "type": null,
+        "count": 1,
+        "resolved": true,
+        "resolved_in": "IEC standard"
+      }
+    ],
+    "data_flow": {
+      "reads": [
+        "data_start",
+        "data_stop",
+        "FILENAME",
+        "FSD",
+        "i",
+        "MODE",
+        "POS",
+        "PT",
+        "steppp"
+      ],
+      "writes": [
+        "DATA",
+        "data_start",
+        "data_stop",
+        "ERROR",
+        "FSD",
+        "i",
+        "MODE",
+        "PT",
+        "steppp"
+      ]
+    },
+    "unused_variables": [],
+    "patterns": {
+      "timers": [],
+      "counters": [],
+      "edge_detectors": [],
+      "bistables": [],
+      "fb_instances": [],
+      "state_machines": [
+        {
+          "variable": "steppp",
+          "states": [
+            "0",
+            "10"
+          ],
+          "transitions": [
+            {
+              "from": "0",
+              "to": "10"
+            },
+            {
+              "from": "10",
+              "to": "0"
+            }
+          ],
+          "has_else": false,
+          "line": 51
+        }
+      ],
+      "io_mapping": [],
+      "direct_addresses": [],
+      "retained": [],
+      "constants": [],
+      "flags": {
+        "uses_loops": false,
+        "uses_case": true,
+        "uses_pointers": false,
+        "uses_strings": true,
+        "uses_arrays": false
+      }
+    },
+    "body": [
+      {
+        "type": "Case",
+        "selector": {
+          "type": "Var",
+          "name": "steppp"
+        },
+        "branches": [
+          {
+            "type": "CaseBranch",
+            "labels": [
+              {
+                "type": "Literal",
+                "kind": "number",
+                "value": "0"
+              }
+            ],
+            "body": [
+              {
+                "type": "If",
+                "cond": {
+                  "type": "BinOp",
+                  "op": ">",
+                  "left": {
+                    "type": "Var",
+                    "name": "MODE"
+                  },
+                  "right": {
+                    "type": "Literal",
+                    "kind": "typed",
+                    "value": "BYTE#0"
+                  }
+                },
+                "then": [
+                  {
+                    "type": "Assign",
+                    "target": {
+                      "type": "Var",
+                      "name": "ERROR"
+                    },
+                    "value": {
+                      "type": "Literal",
+                      "kind": "typed",
+                      "value": "BYTE#0"
+                    },
+                    "line": 53
+                  },
+                  {
+                    "type": "If",
+                    "cond": {
+                      "type": "BinOp",
+                      "op": "AND",
+                      "left": {
+                        "type": "Field",
+                        "base": {
+                          "type": "Var",
+                          "name": "FSD"
+                        },
+                        "field": "FILE_OPEN"
+                      },
+                      "right": {
+                        "type": "Paren",
+                        "expr": {
+                          "type": "BinOp",
+                          "op": "OR",
+                          "left": {
+                            "type": "BinOp",
+                            "op": "=",
+                            "left": {
+                              "type": "Field",
+                              "base": {
+                                "type": "Var",
+                                "name": "FSD"
+                              },
+                              "field": "FILE_SIZE"
+                            },
+                            "right": {
+                              "type": "Literal",
+                              "kind": "typed",
+                              "value": "UDINT#0"
+                            }
+                          },
+                          "right": {
+                            "type": "BinOp",
+                            "op": ">=",
+                            "left": {
+                              "type": "Var",
+                              "name": "POS"
+                            },
+                            "right": {
+                              "type": "Field",
+                              "base": {
+                                "type": "Var",
+                                "name": "FSD"
+                              },
+                              "field": "FILE_SIZE"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "then": [
+                      {
+                        "type": "Assign",
+                        "target": {
+                          "type": "Var",
+                          "name": "ERROR"
+                        },
+                        "value": {
+                          "type": "Literal",
+                          "kind": "typed",
+                          "value": "BYTE#255"
+                        },
+                        "line": 55
+                      },
+                      {
+                        "type": "Assign",
+                        "target": {
+                          "type": "Var",
+                          "name": "MODE"
+                        },
+                        "value": {
+                          "type": "Literal",
+                          "kind": "typed",
+                          "value": "BYTE#0"
+                        },
+                        "line": 56
+                      }
+                    ],
+                    "elsif": [
+                      {
+                        "type": "Elsif",
+                        "cond": {
+                          "type": "BinOp",
+                          "op": "OR",
+                          "left": {
+                            "type": "BinOp",
+                            "op": "OR",
+                            "left": {
+                              "type": "BinOp",
+                              "op": "<",
+                              "left": {
+                                "type": "Var",
+                                "name": "POS"
+                              },
+                              "right": {
+                                "type": "Var",
+                                "name": "data_start"
+                              }
+                            },
+                            "right": {
+                              "type": "BinOp",
+                              "op": ">",
+                              "left": {
+                                "type": "Var",
+                                "name": "POS"
+                              },
+                              "right": {
+                                "type": "Var",
+                                "name": "data_stop"
+                              }
+                            }
+                          },
+                          "right": {
+                            "type": "UnOp",
+                            "op": "NOT",
+                            "operand": {
+                              "type": "Field",
+                              "base": {
+                                "type": "Var",
+                                "name": "FSD"
+                              },
+                              "field": "FILE_OPEN"
+                            }
+                          }
+                        },
+                        "body": [
+                          {
+                            "type": "Assign",
+                            "target": {
+                              "type": "Field",
+                              "base": {
+                                "type": "Var",
+                                "name": "FSD"
+                              },
+                              "field": "FILENAME"
+                            },
+                            "value": {
+                              "type": "Var",
+                              "name": "FILENAME"
+                            },
+                            "line": 58
+                          },
+                          {
+                            "type": "Assign",
+                            "target": {
+                              "type": "Field",
+                              "base": {
+                                "type": "Var",
+                                "name": "FSD"
+                              },
+                              "field": "MODE"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "kind": "typed",
+                              "value": "BYTE#1"
+                            },
+                            "line": 59
+                          },
+                          {
+                            "type": "Assign",
+                            "target": {
+                              "type": "Field",
+                              "base": {
+                                "type": "Var",
+                                "name": "FSD"
+                              },
+                              "field": "OFFSET"
+                            },
+                            "value": {
+                              "type": "Var",
+                              "name": "POS"
+                            },
+                            "line": 60
+                          },
+                          {
+                            "type": "Assign",
+                            "target": {
+                              "type": "Field",
+                              "base": {
+                                "type": "Var",
+                                "name": "PT"
+                              },
+                              "field": "SIZE"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "kind": "typed",
+                              "value": "UINT#65535"
+                            },
+                            "line": 61
+                          },
+                          {
+                            "type": "Assign",
+                            "target": {
+                              "type": "Var",
+                              "name": "data_start"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "kind": "typed",
+                              "value": "UDINT#0"
+                            },
+                            "line": 62
+                          },
+                          {
+                            "type": "Assign",
+                            "target": {
+                              "type": "Var",
+                              "name": "data_stop"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "kind": "typed",
+                              "value": "UDINT#0"
+                            },
+                            "line": 63
+                          },
+                          {
+                            "type": "Assign",
+                            "target": {
+                              "type": "Var",
+                              "name": "steppp"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "kind": "number",
+                              "value": "10"
+                            },
+                            "line": 64
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "Assign",
+                        "target": {
+                          "type": "Var",
+                          "name": "i"
+                        },
+                        "value": {
+                          "type": "Call",
+                          "name": "UDINT_TO_INT",
+                          "callee": {
+                            "type": "Var",
+                            "name": "UDINT_TO_INT"
+                          },
+                          "args": [
+                            {
+                              "type": "Arg",
+                              "name": null,
+                              "op": null,
+                              "value": {
+                                "type": "BinOp",
+                                "op": "-",
+                                "left": {
+                                  "type": "Var",
+                                  "name": "POS"
+                                },
+                                "right": {
+                                  "type": "Var",
+                                  "name": "data_start"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "line": 66
+                      },
+                      {
+                        "type": "Assign",
+                        "target": {
+                          "type": "Var",
+                          "name": "DATA"
+                        },
+                        "value": {
+                          "type": "Index",
+                          "base": {
+                            "type": "Field",
+                            "base": {
+                              "type": "Var",
+                              "name": "PT"
+                            },
+                            "field": "BUFFER"
+                          },
+                          "indices": [
+                            {
+                              "type": "Var",
+                              "name": "i"
+                            }
+                          ]
+                        },
+                        "line": 67
+                      },
+                      {
+                        "type": "Assign",
+                        "target": {
+                          "type": "Var",
+                          "name": "MODE"
+                        },
+                        "value": {
+                          "type": "Literal",
+                          "kind": "typed",
+                          "value": "BYTE#0"
+                        },
+                        "line": 68
+                      }
+                    ],
+                    "line": 54
+                  }
+                ],
+                "elsif": [],
+                "else": null,
+                "line": 52
+              }
+            ]
+          },
+          {
+            "type": "CaseBranch",
+            "labels": [
+              {
+                "type": "Literal",
+                "kind": "number",
+                "value": "10"
+              }
+            ],
+            "body": [
+              {
+                "type": "If",
+                "cond": {
+                  "type": "BinOp",
+                  "op": "=",
+                  "left": {
+                    "type": "Field",
+                    "base": {
+                      "type": "Var",
+                      "name": "FSD"
+                    },
+                    "field": "MODE"
+                  },
+                  "right": {
+                    "type": "Literal",
+                    "kind": "typed",
+                    "value": "BYTE#0"
+                  }
+                },
+                "then": [
+                  {
+                    "type": "If",
+                    "cond": {
+                      "type": "BinOp",
+                      "op": ">",
+                      "left": {
+                        "type": "Field",
+                        "base": {
+                          "type": "Var",
+                          "name": "FSD"
+                        },
+                        "field": "ERROR"
+                      },
+                      "right": {
+                        "type": "Literal",
+                        "kind": "typed",
+                        "value": "BYTE#0"
+                      }
+                    },
+                    "then": [
+                      {
+                        "type": "Assign",
+                        "target": {
+                          "type": "Var",
+                          "name": "ERROR"
+                        },
+                        "value": {
+                          "type": "Field",
+                          "base": {
+                            "type": "Var",
+                            "name": "FSD"
+                          },
+                          "field": "ERROR"
+                        },
+                        "line": 83
+                      },
+                      {
+                        "type": "Assign",
+                        "target": {
+                          "type": "Var",
+                          "name": "MODE"
+                        },
+                        "value": {
+                          "type": "Literal",
+                          "kind": "typed",
+                          "value": "BYTE#0"
+                        },
+                        "line": 84
+                      }
+                    ],
+                    "elsif": [],
+                    "else": [
+                      {
+                        "type": "Assign",
+                        "target": {
+                          "type": "Var",
+                          "name": "data_start"
+                        },
+                        "value": {
+                          "type": "Var",
+                          "name": "POS"
+                        },
+                        "line": 86
+                      },
+                      {
+                        "type": "Assign",
+                        "target": {
+                          "type": "Var",
+                          "name": "data_stop"
+                        },
+                        "value": {
+                          "type": "BinOp",
+                          "op": "-",
+                          "left": {
+                            "type": "BinOp",
+                            "op": "+",
+                            "left": {
+                              "type": "Var",
+                              "name": "POS"
+                            },
+                            "right": {
+                              "type": "Call",
+                              "name": "UINT_TO_UDINT",
+                              "callee": {
+                                "type": "Var",
+                                "name": "UINT_TO_UDINT"
+                              },
+                              "args": [
+                                {
+                                  "type": "Arg",
+                                  "name": null,
+                                  "op": null,
+                                  "value": {
+                                    "type": "Field",
+                                    "base": {
+                                      "type": "Var",
+                                      "name": "PT"
+                                    },
+                                    "field": "SIZE"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "kind": "typed",
+                            "value": "UDINT#1"
+                          }
+                        },
+                        "line": 87
+                      }
+                    ],
+                    "line": 82
+                  },
+                  {
+                    "type": "Assign",
+                    "target": {
+                      "type": "Var",
+                      "name": "steppp"
+                    },
+                    "value": {
+                      "type": "Literal",
+                      "kind": "number",
+                      "value": "0"
+                    },
+                    "line": 89
+                  }
+                ],
+                "elsif": [],
+                "else": null,
+                "line": 81
+              }
+            ]
+          }
+        ],
+        "else": null,
+        "line": 51
+      }
+    ],
+    "ast_status": "ok",
+    "internal_references": []
+  }
+}

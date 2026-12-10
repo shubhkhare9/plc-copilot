@@ -1,0 +1,136 @@
+{
+  "status": "Neo4j Community Edition running; project data ingested and connectivity verified",
+  "node_count": 46130,
+  "relationship_count": 85000,
+  "nodes_by_type": {
+    "Assignment": 3,
+    "CallTarget": 6980,
+    "Configuration": 738,
+    "DataType": 1356,
+    "EngineeringDocument": 4,
+    "EngineeringEntity": 68,
+    "FunctionBlockInvocation": 1,
+    "FunctionBlockOutput": 1,
+    "LogicCondition": 2,
+    "PLCRecord": 2837,
+    "POU": 4714,
+    "ProgramInstance": 738,
+    "Task": 738,
+    "TimerInvocation": 1,
+    "TimerValue": 1,
+    "Variable": 27948
+  },
+  "relationships_by_type": {
+    "ASSIGNED_FROM": 1,
+    "ASSIGNMENT_TARGET": 3,
+    "CALLS": 9811,
+    "CONTROLLED_BY": 2,
+    "CONTROLS": 1,
+    "DECLARES_TYPE": 1356,
+    "EXACT_TAG_MATCH": 240,
+    "FIELD_OF": 1,
+    "HAS_ASSIGNMENT": 3,
+    "HAS_CONDITION": 2,
+    "HAS_CONFIGURATION": 738,
+    "HAS_INSTANCE": 738,
+    "HAS_POU": 4714,
+    "HAS_TASK": 738,
+    "HAS_VARIABLE": 27948,
+    "INSTANCE_OF": 738,
+    "INVOCATION_INSTANCE": 1,
+    "INVOKES_FUNCTION_BLOCK": 1,
+    "INVOKES_TIMER": 1,
+    "MEASURES": 1,
+    "MENTIONS": 68,
+    "READS": 22540,
+    "REPRESENTS_INVOCATION": 1,
+    "SCHEDULED_ON": 738,
+    "TIMER_INPUT": 1,
+    "TIMER_INSTANCE": 1,
+    "TIMER_PRESET": 1,
+    "USES_IN_CONDITION": 3,
+    "VARIABLE_TYPE": 1433,
+    "WRITES": 13176
+  },
+  "programs_ingested": 4714,
+  "failed_or_skipped": {
+    "build_invalid_records": 0,
+    "dangling_relationship_endpoints": 0
+  },
+  "query_checks": {
+    "programs": {
+      "nodes_returned": 100,
+      "relationships_returned": 100
+    },
+    "variables": {
+      "nodes_returned": 100,
+      "relationships_returned": 100
+    },
+    "function_blocks": {
+      "nodes_returned": 100,
+      "relationships_returned": 100
+    },
+    "connected": {
+      "nodes_returned": 9,
+      "relationships_returned": 13
+    },
+    "paths": {
+      "nodes_returned": 21,
+      "relationships_returned": 40,
+      "node_types": {
+        "Variable": 6,
+        "EngineeringEntity": 4,
+        "PLCRecord": 1,
+        "FunctionBlockInvocation": 1,
+        "TimerValue": 1,
+        "LogicCondition": 2,
+        "Assignment": 3,
+        "POU": 1,
+        "TimerInvocation": 1,
+        "FunctionBlockOutput": 1
+      }
+    }
+  },
+  "motor_control_validation": {
+    "condition_present": true,
+    "motor_1_assignments": 2,
+    "ton_invocation_present": true,
+    "motor_running_assignment": true
+  },
+  "limitations": [
+    "Dataset-wide entity/relationship JSONL does not encode statement-level conditions or assignments; those are included from the existing Motor_Control parser demo model only.",
+    "Exact normalized-name links are documented extraction matches, not fuzzy identity resolution.",
+    "Variables are not categorized as physical inputs or outputs unless encoded by existing declarations.",
+    "Graph Query Demo currently reads the generated graph JSONL rather than running its selections against Neo4j."
+  ],
+  "neo4j_environment": {
+    "edition": "Community Edition",
+    "version": "2026.10.2",
+    "installation": "Homebrew macOS service",
+    "connection": "verified with official Neo4j Python driver",
+    "connectivity_test": "RETURN PLC Graph Connected",
+    "database": "neo4j"
+  },
+  "neo4j_population": {
+    "nodes": 46130,
+    "relationships": 85000,
+    "duplicate_prevention": "MERGE ingestion rerun retained same totals",
+    "invalid_nodes_skipped": 0,
+    "invalid_relationships_skipped": 0,
+    "missing_endpoint_relationships_skipped": 0,
+    "sample_cypher_results": {
+      "FunctionBlockInvocation": [
+        {
+          "name": "Run_Timer",
+          "function_block_type": "TON"
+        }
+      ],
+      "Motor_Running_neighbors": [
+        "WRITES -> POU Motor_Control",
+        "HAS_VARIABLE -> POU Motor_Control",
+        "ASSIGNMENT_TARGET -> Assignment",
+        "ASSIGNED_FROM -> FunctionBlockOutput"
+      ]
+    }
+  }
+}

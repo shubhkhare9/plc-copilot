@@ -1,0 +1,12 @@
+{
+  "status": "api_error",
+  "provider": "OpenRouter",
+  "model": "google/gemma-4-31b-it:free",
+  "http_status": 429,
+  "error_code": "429",
+  "message": "Provider returned error; no answer was generated.",
+  "retrieved_evidence_passages": 5,
+  "answer_generated": false,
+  "successful_answer_previously_verified": true,
+  "previous_successful_model": "recursive/flint-v1.0:free"
+}

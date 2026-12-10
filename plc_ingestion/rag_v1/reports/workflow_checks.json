@@ -1,0 +1,621 @@
+{
+  "questions": [
+    {
+      "question_id": "V11-CHECK-01",
+      "question": "What is Run_Timer?",
+      "expected_evidence": [
+        {
+          "source_file": "examples/Motor_Control.st",
+          "phrase": "Run_Timer       : TON"
+        }
+      ],
+      "expected_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "evidence_hit": true,
+      "all_evidence_sources_retrieved": true,
+      "latency_ms": 24.48,
+      "generation_status": "not_configured",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4368630051612854,
+          "content": "PROGRAM Motor_Control\nVAR\n    Start_Button    : BOOL;\n    Stop_Button     : BOOL;\n    Emergency_Stop  : BOOL;\n    Motor_1         : BOOL := FALSE;\n    Run_Timer       : TON;\n    Motor_Running   : BOOL;\nEND_VAR\n\nIF Start_Button AND NOT Emergency_Stop AND NOT Stop_Button THEN\n    Motor_1 := TRUE;\nELSE\n    Motor_1 := FALSE;\nEND_IF;\n\nRun_Timer(IN := Motor_1, PT := T#10s);\n\nMotor_Running := Run_Timer.Q;\n\nEND_PROGRAM"
+        },
+        {
+          "chunk_id": "chunk:cc30d6368ff9478998",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "Siemens S7-1200 — Timer instructions",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/download/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.5097262859344482,
+          "content": "# Siemens S7-1200 — Timer instructions\n\nThis note summarizes the timer instruction section of the Siemens S7-1200 System Manual (document 36932465, section 7.2, “Timers”, issue 04/2012, A5E02486680-06). It describes TP as a pulse timer, TON as an on-delay timer, TOF as an off-delay timer, and TONR as a retentive on-delay timer. The manual describes TON as setting Q to ON after the preset time delay. TONR accumulates elapsed time over multiple timing periods until its R input resets it.\n\nThe manual shows the SCL call interface with IN and PT inputs and Q and ET outputs. For a given CPU instruction, Siemens describes timer data as stored in a timer structure and timing as based on the CPU's continuously running internal timer. On a timer start edge, the current internal CPU timer value is copied to the structure's START member. During an update, that start value is subtracted from the current internal timer; the ELAPSED and Q members are updated, and elapsed time is clamped at the preset. These points were checked against Siemens' "
+        },
+        {
+          "chunk_id": "chunk:14586dd8d816e63462",
+          "source_file": "Source/PLC_Programs/FLOW_CONTROL_4.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "FLOW_CONTROL_4",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5157438516616821,
+          "content": "INT [VAR]\n- timer : TP [VAR]\nFunction calls:\n- timer (fb_instance, type TP, count 6, resolved IEC standard)"
+        },
+        {
+          "chunk_id": "chunk:823ca98c2fe467",
+          "source_file": "Source/PLC_Programs/M_D.ST",
+          "source_type": "plc_code",
+          "program_name": "M_D_Block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4341701865196228,
+          "content": "FUNCTION_BLOCK M_D_Block\n\n\tVAR_INPUT\n\t\tSTART :\tBOOL;\n\t\tSTOP :\tBOOL;\n\t\tTMAX :\tTIME := t#10d;\n\t\tRST :\tBOOL;\n\tEND_VAR\n\tVAR_OUTPUT\n\t\tPT :\tTIME;\n\t\tET :\tTIME;\n\t\tRUN :\tBOOL;\n\tEND_VAR\n\tVAR\n\t\tedge :\tBOOL;\n\t\tT0 :\tTIME;\n\t\ttx :\tTIME;\n\t\tstartup :\tBOOL;\n\t\tT_PLC_MS :\tT_PLC_MS_Block;\n\tEND_VAR\n\t(* check for rst input *)\n\tIF rst OR et >= tmax THEN\n\t\tpt := t#0ms;\n\t\tet := t#0ms;\n\t\tstartup := FALSE;\n\t\trun := FALSE;\n\tEND_IF;\n\t(* avoid timers to start when input is true at startup *)\n\tIF NOT startup THEN\n\t\tedge := start;\n\t\tstartup := TRUE;\n\tEND_IF;\n\t(* read system timer *)\n\tT_PLC_MS();\n\ttx:= UDINT_TO_TIME(T_PLC_MS.T_PLC_MS);\n\t(* detect rising edge on start *)\n\tIF start AND NOT edge AND NOT stop THEN\n\t\tt0 := tx;\n\t\trun := TRUE;\n\t\tpt := t#0s;"
+        },
+        {
+          "chunk_id": "chunk:0e7cd5987db052a058",
+          "source_file": "Source/GEB/FLOW_CONTROL_4/FLOW_CONTROL_4.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "FLOW_CONTROL_4",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5157438516616821,
+          "content": "INT [VAR]\n- timer : TP [VAR]\nFunction calls:\n- timer (fb_instance, type TP, count 6, resolved IEC standard)"
+        }
+      ]
+    },
+    {
+      "question_id": "V11-CHECK-02",
+      "question": "What condition must be satisfied for Motor_1 to start?",
+      "expected_evidence": [
+        {
+          "source_file": "examples/Motor_Control.st",
+          "phrase": "IF Start_Button AND NOT Emergency_Stop AND NOT Stop_Button THEN"
+        }
+      ],
+      "expected_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "evidence_hit": true,
+      "all_evidence_sources_retrieved": true,
+      "latency_ms": 24.89,
+      "generation_status": "not_configured",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "chunk_id": "chunk:66a9c1074ae841",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_type": "structured_text_comment",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.6811515092849731,
+          "content": "Operator start request for Motor_1"
+        },
+        {
+          "chunk_id": "chunk:fdcc757c2973e3",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5154838562011719,
+          "content": "Engineering entity: Motor_1\nCategory: plc_tag\nContext: Operator start request for Motor_1"
+        },
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5106787085533142,
+          "content": "PROGRAM Motor_Control\nVAR\n    Start_Button    : BOOL;\n    Stop_Button     : BOOL;\n    Emergency_Stop  : BOOL;\n    Motor_1         : BOOL := FALSE;\n    Run_Timer       : TON;\n    Motor_Running   : BOOL;\nEND_VAR\n\nIF Start_Button AND NOT Emergency_Stop AND NOT Stop_Button THEN\n    Motor_1 := TRUE;\nELSE\n    Motor_1 := FALSE;\nEND_IF;\n\nRun_Timer(IN := Motor_1, PT := T#10s);\n\nMotor_Running := Run_Timer.Q;\n\nEND_PROGRAM"
+        },
+        {
+          "chunk_id": "chunk:bedb38999e80b36f34",
+          "source_file": "medium.jsonl#row4031",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.5024648904800415,
+          "content": "y):\\\\\\\\noIf the StopButton input (BOOL) is TRUE (emergency stop activated), the MotorOn output (BOOL) must be immediately set to FALSE, and the BrakeOn output (BOOL) must be immediately set to TRUE. This overrides all other conditions.\\\\\\\\n\\\\uf0b7Start Condition (All Conditions Must Be Met):\\\\\\\\noThe MotorOn output should only be set to TRUE if all of the following conditions are met simultaneousl"
+        },
+        {
+          "chunk_id": "chunk:010fd9bdfd79f49b83",
+          "source_file": "medium.jsonl#row4031",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.48623427748680115,
+          "content": " (Motor Running):\\\\\\\\noWhile the motor is running (MotorOn is TRUE), the system continuously monitors the SpeedSensor and SafetySensor. If either the speed exceeds the SpeedLimitor the SafetySensor becomes FALSE, the MotorOn output must be immediately set to FALSE, and the BrakeOn output must be immediately set to TRUE.\\\\\\\\n\\\\uf0b7Default State (Fail-Safe):\\\\\\\\noThe BrakeOn output should have a de"
+        }
+      ]
+    },
+    {
+      "question_id": "V11-CHECK-03",
+      "question": "What is the preset time of Run_Timer?",
+      "expected_evidence": [
+        {
+          "source_file": "examples/Motor_Control.st",
+          "phrase": "Run_Timer(IN := Motor_1, PT := T#10s)"
+        }
+      ],
+      "expected_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "evidence_hit": true,
+      "all_evidence_sources_retrieved": true,
+      "latency_ms": 27.32,
+      "generation_status": "not_configured",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.31827276945114136,
+          "content": "PROGRAM Motor_Control\nVAR\n    Start_Button    : BOOL;\n    Stop_Button     : BOOL;\n    Emergency_Stop  : BOOL;\n    Motor_1         : BOOL := FALSE;\n    Run_Timer       : TON;\n    Motor_Running   : BOOL;\nEND_VAR\n\nIF Start_Button AND NOT Emergency_Stop AND NOT Stop_Button THEN\n    Motor_1 := TRUE;\nELSE\n    Motor_1 := FALSE;\nEND_IF;\n\nRun_Timer(IN := Motor_1, PT := T#10s);\n\nMotor_Running := Run_Timer.Q;\n\nEND_PROGRAM"
+        },
+        {
+          "chunk_id": "chunk:cc30d6368ff9478998",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "Siemens S7-1200 — Timer instructions",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/download/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.5316306948661804,
+          "content": "# Siemens S7-1200 — Timer instructions\n\nThis note summarizes the timer instruction section of the Siemens S7-1200 System Manual (document 36932465, section 7.2, “Timers”, issue 04/2012, A5E02486680-06). It describes TP as a pulse timer, TON as an on-delay timer, TOF as an off-delay timer, and TONR as a retentive on-delay timer. The manual describes TON as setting Q to ON after the preset time delay. TONR accumulates elapsed time over multiple timing periods until its R input resets it.\n\nThe manual shows the SCL call interface with IN and PT inputs and Q and ET outputs. For a given CPU instruction, Siemens describes timer data as stored in a timer structure and timing as based on the CPU's continuously running internal timer. On a timer start edge, the current internal CPU timer value is copied to the structure's START member. During an update, that start value is subtracted from the current internal timer; the ELAPSED and Q members are updated, and elapsed time is clamped at the preset. These points were checked against Siemens' "
+        },
+        {
+          "chunk_id": "chunk:483f4acb568a75",
+          "source_file": "examples/week9/docs/equipment/conveyor_notes.txt",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4603438973426819,
+          "content": "Engineering entity: 1.2 m\nCategory: timer_or_duration\nContext: The belt speed setpoint is 1.2 m/s."
+        },
+        {
+          "chunk_id": "chunk:ad811d3fc9ba068578",
+          "source_file": "medium.jsonl#row2729",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.4052569270133972,
+          "content": "y to decrement a baking timer at one-second intervals, and when the timer reaches zero, all systems should be turned off to indicate that baking is complete. The oven\\\\'s setpoints for temperature, humidity, and baking time should be initialized when the oven is off, and the program should ensure that all control outputs are deactivated in this state. The implementation should use clear and descri"
+        },
+        {
+          "chunk_id": "chunk:127073f1ac53f9cbaf",
+          "source_file": "medium.jsonl#row3833",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.3966909646987915,
+          "content": "avior: The MixingTimeElapsed timer only increments while mixing is in progress (MixingInProgress is TRUE). It holds its value when mixing is stopped and is reset to T#0S only when a new mixing cycle begins (when IngredientsDetected transitions to TRUE).\\\\\\\\n\\\\uf0b7Mixing Time Limit Configuration: The MixingTimeLimit (TIME) should be configurable within the function block and initialized to a defau"
+        }
+      ]
+    },
+    {
+      "question_id": "V11-CHECK-04",
+      "question": "What does the TON function block do?",
+      "expected_evidence": [
+        {
+          "source_file": "plc_ingestion/rag_v1/data/external/codesys_ton.md",
+          "phrase": "implements a turn-on delay"
+        }
+      ],
+      "expected_relevant_chunk_ids": [
+        "chunk:4215b6ae47d916adce"
+      ],
+      "retrieved_relevant_chunk_ids": [
+        "chunk:4215b6ae47d916adce"
+      ],
+      "evidence_hit": true,
+      "all_evidence_sources_retrieved": true,
+      "latency_ms": 29.89,
+      "generation_status": "not_configured",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "chunk_id": "chunk:4215b6ae47d916adce",
+          "source_file": "plc_ingestion/rag_v1/data/external/codesys_ton.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "CODESYS Standard Library — TON",
+          "source_url": "https://content.helpme-codesys.com/en/libs/Standard/3.5.22.0/Timer/TON.html",
+          "similarity": 0.5775068998336792,
+          "content": "# CODESYS Standard Library — TON\n\nThis note summarizes the official CODESYS Standard Library TON page. TON is a function block that implements a turn-on delay. Its `IN` input is BOOL, `PT` is TIME, and `Q` and `ET` are outputs. A rising edge at IN starts the delay counter; a falling edge resets it. Q becomes TRUE when IN is TRUE and the preset delay has elapsed. ET reports elapsed time since the rising edge.\n\nThe page's Structured Text example declares `TONInst : TON`, calls `TONInst(IN := VarBOOL1, PT := T#5s)`, and assigns `VarBOOL2 := TONInst.Q`. The note was checked against the linked CODESYS Standard Library 3.5.22.0 page on 2026-11-26."
+        },
+        {
+          "chunk_id": "chunk:cc30d6368ff9478998",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "Siemens S7-1200 — Timer instructions",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/download/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.4031253159046173,
+          "content": "# Siemens S7-1200 — Timer instructions\n\nThis note summarizes the timer instruction section of the Siemens S7-1200 System Manual (document 36932465, section 7.2, “Timers”, issue 04/2012, A5E02486680-06). It describes TP as a pulse timer, TON as an on-delay timer, TOF as an off-delay timer, and TONR as a retentive on-delay timer. The manual describes TON as setting Q to ON after the preset time delay. TONR accumulates elapsed time over multiple timing periods until its R input resets it.\n\nThe manual shows the SCL call interface with IN and PT inputs and Q and ET outputs. For a given CPU instruction, Siemens describes timer data as stored in a timer structure and timing as based on the CPU's continuously running internal timer. On a timer start edge, the current internal CPU timer value is copied to the structure's START member. During an update, that start value is subtracted from the current internal timer; the ELAPSED and Q members are updated, and elapsed time is clamped at the preset. These points were checked against Siemens' "
+        },
+        {
+          "chunk_id": "chunk:ddf5010ec2fd8e87e6",
+          "source_file": "Source/PLC_Programs/DRIVER_4C.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "DRIVER_4C",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.4951241910457611,
+          "content": "type TON, count 1, resolved IEC standard)"
+        },
+        {
+          "chunk_id": "chunk:f3a796d3909cfc4fb7",
+          "source_file": "Source/GEB/DRIVER_4C/DRIVER_4C.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "DRIVER_4C",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.4951241910457611,
+          "content": "type TON, count 1, resolved IEC standard)"
+        },
+        {
+          "chunk_id": "chunk:d2dea1d14b60096274",
+          "source_file": "Source/PLC_Programs/MB_CLIENT.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "MB_CLIENT_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.3616592586040497,
+          "content": "[VAR]\n- Response : INT [VAR]\n- comp : INT [VAR]\n- TON_1 : TON [VAR]"
+        }
+      ]
+    },
+    {
+      "question_id": "V11-CHECK-05",
+      "question": "What is FIT101?",
+      "expected_evidence": [
+        {
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "phrase": "FIT101: transfer line flow transmitter, engineering range 0-50 L/min"
+        }
+      ],
+      "expected_relevant_chunk_ids": [
+        "chunk:314b3030ad1c70",
+        "chunk:34574eea366b13",
+        "chunk:3784bbf22c1df9",
+        "chunk:481ec7ac1454d0",
+        "chunk:7c877df6352a28",
+        "chunk:d0d7feb2b671c9"
+      ],
+      "retrieved_relevant_chunk_ids": [
+        "chunk:314b3030ad1c70",
+        "chunk:34574eea366b13"
+      ],
+      "evidence_hit": true,
+      "all_evidence_sources_retrieved": true,
+      "latency_ms": 14.5,
+      "generation_status": "not_configured",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "chunk_id": "chunk:0f76e50b90c52f",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_type": "structured_text_comment",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.6084322929382324,
+          "content": "FIT101 measures transfer flow; low flow below 12.5 L/min for 3 seconds raises Fault."
+        },
+        {
+          "chunk_id": "chunk:20b503b90d318b",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.467814177274704,
+          "content": "Engineering entity: FIT101\nCategory: instrument_tag\nContext: FIT101 measures transfer flow; low flow below 12.5 L/min for 3 seconds raises Fault."
+        },
+        {
+          "chunk_id": "chunk:34574eea366b13",
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4472363591194153,
+          "content": "Engineering entity: FIT101\nCategory: instrument_tag\nContext: FIT101: transfer line flow transmitter, engineering range 0-50 L/min."
+        },
+        {
+          "chunk_id": "chunk:314b3030ad1c70",
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "source_type": "engineering_documentation",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4312925338745117,
+          "content": "Instrumentation index\nFIT101: transfer line flow transmitter, engineering range 0-50 L/min.\nLIT101: TK101 level transmitter, engineering range 0-100 percent.\nPT202: discharge pressure sensor on P101, high pressure alarm setpoint 6.5 bar.\nTT301: product temperature sensor, pasteurizer inlet; normal operating range 72-75 degC."
+        },
+        {
+          "chunk_id": "chunk:5cd4db77f7113f",
+          "source_file": "examples/week9/docs/equipment/conveyor_notes.txt",
+          "source_type": "engineering_documentation",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.2392922341823578,
+          "content": "Conveyor CV201 operating notes\nCV201 starts after Start_PB and runs while the guard is closed. Stop_PB stops the conveyor.\nIf Jam_Sensor is active, CV201 enters Fault and the operator must Reset before restart.\nThe belt speed setpoint is 1.2 m/s. Maximum motor current threshold is 8.0 A."
+        }
+      ]
+    },
+    {
+      "question_id": "V11-CHECK-06",
+      "question": "What is the maximum motor current threshold in the conveyor notes?",
+      "expected_evidence": [
+        {
+          "source_file": "examples/week9/docs/equipment/conveyor_notes.txt",
+          "phrase": "Maximum motor current threshold is 8.0 A"
+        }
+      ],
+      "expected_relevant_chunk_ids": [
+        "chunk:5cd4db77f7113f",
+        "chunk:a20308d5f360e0",
+        "chunk:e0c7494c5465ad"
+      ],
+      "retrieved_relevant_chunk_ids": [
+        "chunk:5cd4db77f7113f",
+        "chunk:a20308d5f360e0"
+      ],
+      "evidence_hit": true,
+      "all_evidence_sources_retrieved": true,
+      "latency_ms": 21.53,
+      "generation_status": "not_configured",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "chunk_id": "chunk:a20308d5f360e0",
+          "source_file": "examples/week9/docs/equipment/conveyor_notes.txt",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.6796801090240479,
+          "content": "Engineering entity: motor\nCategory: equipment\nContext: Maximum motor current threshold is 8.0 A."
+        },
+        {
+          "chunk_id": "chunk:5cd4db77f7113f",
+          "source_file": "examples/week9/docs/equipment/conveyor_notes.txt",
+          "source_type": "engineering_documentation",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5831691026687622,
+          "content": "Conveyor CV201 operating notes\nCV201 starts after Start_PB and runs while the guard is closed. Stop_PB stops the conveyor.\nIf Jam_Sensor is active, CV201 enters Fault and the operator must Reset before restart.\nThe belt speed setpoint is 1.2 m/s. Maximum motor current threshold is 8.0 A."
+        },
+        {
+          "chunk_id": "chunk:6f758b99ab7c8be84e",
+          "source_file": "medium.jsonl#row578",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.34493082761764526,
+          "content": " > 350.0)\\\\\\\\n- EV current is at or below the maximum limit (EVCurrent <= 32.0)\\\\\\\\n- EV is not fully charged (EVStateOfCharge < 100.0)\\\\\\\\n- Charging time has not exceeded the maximum (ChargingTimer <= T#2h)\\\\\\\\n\\\\\\\\nStop charging (EVCharging := FALSE) if any of these conditions occur:\\\\\\\\n- EV is disconnected (NOT EVConnected)\\\\\\\\n- EV voltage falls below the minimum threshold (EVVoltage <= 350."
+        },
+        {
+          "chunk_id": "chunk:a87f453c4c0c19",
+          "source_file": "examples/week9/docs/process/tank_level_control.md",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.3566356897354126,
+          "content": "Engineering entity: P101\nCategory: instrument_tag\nContext: The high-high level threshold is 92 percent; reaching this threshold raises Emergency and stops P101."
+        },
+        {
+          "chunk_id": "chunk:b94d0feca5da515083",
+          "source_file": "medium.jsonl#row4628",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.33362239599227905,
+          "content": "ing variable is FALSE (conveyor is not already running), the ConveyorMotor output is set to TRUE, the BeltRunning variable is set to TRUE, and the ConveyorTimer is reset to 0.\\\\\\\\noStop: If the StopButton input (BOOL) is TRUE and the BeltRunning variable is TRUE (conveyor is running), the ConveyorMotor output is set to FALSE, the BeltRunning variable is set to FALSE, and the ConveyorTimer is reset"
+        }
+      ]
+    },
+    {
+      "question_id": "V11-CHECK-07",
+      "question": "Which PLC program uses Motor_Running?",
+      "expected_evidence": [
+        {
+          "source_file": "examples/Motor_Control.st",
+          "phrase": "PROGRAM Motor_Control"
+        },
+        {
+          "source_file": "examples/Motor_Control.st",
+          "phrase": "Motor_Running   : BOOL"
+        }
+      ],
+      "expected_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "evidence_hit": true,
+      "all_evidence_sources_retrieved": true,
+      "latency_ms": 20.47,
+      "generation_status": "not_configured",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4698920249938965,
+          "content": "PROGRAM Motor_Control\nVAR\n    Start_Button    : BOOL;\n    Stop_Button     : BOOL;\n    Emergency_Stop  : BOOL;\n    Motor_1         : BOOL := FALSE;\n    Run_Timer       : TON;\n    Motor_Running   : BOOL;\nEND_VAR\n\nIF Start_Button AND NOT Emergency_Stop AND NOT Stop_Button THEN\n    Motor_1 := TRUE;\nELSE\n    Motor_1 := FALSE;\nEND_IF;\n\nRun_Timer(IN := Motor_1, PT := T#10s);\n\nMotor_Running := Run_Timer.Q;\n\nEND_PROGRAM"
+        },
+        {
+          "chunk_id": "chunk:fc3ed6fa19c048d8b4",
+          "source_file": "medium.jsonl#row4202",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5276727676391602,
+          "content": "\"instruction\": \"Create a PLC program in Structured Text (ST) to control an industrial shredder with the following logic and safety features:\\nEmergency Stop and Jam Detection: The shredder motor must stop immediately and a safety relay must be deactivated if either an emergency stop button is pressed or a jam is detected by a sensor. These conditions have the highest priority.\\nNormal Operation:\\noA start button initiates the shredder motor.\\noA stop button stops the shredder motor under normal conditions.\\noThe shredder motor should also start automatically when material is being fed into the shredder.\\nSafety Relay: A safety relay must be active (TRUE) during normal operation (when the motor is running or ready to run) and deactivated (FALSE) during emergency stop or jam conditions.\\nInputs:StartButton (BOOL), StopButton (BOOL), EmergencyStop (BOOL), MaterialInFeed (BOOL), JammedSensor (BOOL).\\nOutputs:MotorControl (BOOL) to control the shredder motor, SafetyRelay "
+        },
+        {
+          "chunk_id": "chunk:f460e48b0df947",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5423827171325684,
+          "content": "Engineering entity: Motor_1\nCategory: plc_tag\nContext: Motor_1 status is Running while the contactor feedback is true; otherwise Stopped."
+        },
+        {
+          "chunk_id": "chunk:afd092f80047b4e194",
+          "source_file": "Source/GEB/RMP_B/RMP_B.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "RMP_B_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.6894187927246094,
+          "content": "Source/PLC_Programs/ACTUATOR_3P.ST)"
+        },
+        {
+          "chunk_id": "chunk:08f63b601512079131",
+          "source_file": "Source/PLC_Programs/BLIND_CONTROL.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "RMP_B_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.6894187927246094,
+          "content": "Source/PLC_Programs/ACTUATOR_3P.ST)"
+        }
+      ]
+    },
+    {
+      "question_id": "V11-CHECK-08",
+      "question": "What is the relationship between Motor_1 and Motor_Running?",
+      "expected_evidence": [
+        {
+          "source_file": "examples/Motor_Control.st",
+          "phrase": "Run_Timer(IN := Motor_1, PT := T#10s)"
+        },
+        {
+          "source_file": "examples/Motor_Control.st",
+          "phrase": "Motor_Running := Run_Timer.Q"
+        }
+      ],
+      "expected_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "retrieved_relevant_chunk_ids": [
+        "chunk:3601c4774b0f20"
+      ],
+      "evidence_hit": true,
+      "all_evidence_sources_retrieved": true,
+      "latency_ms": 17.33,
+      "generation_status": "not_configured",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "chunk_id": "chunk:3601c4774b0f20",
+          "source_file": "examples/Motor_Control.st",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.39820462465286255,
+          "content": "PROGRAM Motor_Control\nVAR\n    Start_Button    : BOOL;\n    Stop_Button     : BOOL;\n    Emergency_Stop  : BOOL;\n    Motor_1         : BOOL := FALSE;\n    Run_Timer       : TON;\n    Motor_Running   : BOOL;\nEND_VAR\n\nIF Start_Button AND NOT Emergency_Stop AND NOT Stop_Button THEN\n    Motor_1 := TRUE;\nELSE\n    Motor_1 := FALSE;\nEND_IF;\n\nRun_Timer(IN := Motor_1, PT := T#10s);\n\nMotor_Running := Run_Timer.Q;\n\nEND_PROGRAM"
+        },
+        {
+          "chunk_id": "chunk:59a7c1732a3048",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_type": "structured_text_comment",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5131881833076477,
+          "content": "Motor_1 status is Running while the contactor feedback is true; otherwise Stopped."
+        },
+        {
+          "chunk_id": "chunk:3f35c5b54f73a0",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.49538129568099976,
+          "content": "Engineering entity: contactor\nCategory: equipment\nContext: Motor_1 status is Running while the contactor feedback is true; otherwise Stopped."
+        },
+        {
+          "chunk_id": "chunk:8814e9301f376e7fad",
+          "source_file": "medium.jsonl#row4202",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.39779892563819885,
+          "content": "rmal operation (when the motor is running or ready to run) and deactivated (FALSE) during emergency stop or jam conditions.\\\\\\\\n\\\\uf0b7Inputs:StartButton (BOOL), StopButton (BOOL), EmergencyStop (BOOL), MaterialInFeed (BOOL), JammedSensor (BOOL).\\\\\\\\n\\\\uf0b7Outputs:MotorControl (BOOL) to control the shredder motor, SafetyRelay (BOOL) for the safety relay.\\\\\\\\nImplement this logic within a function"
+        },
+        {
+          "chunk_id": "chunk:010fd9bdfd79f49b83",
+          "source_file": "medium.jsonl#row4031",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.354358047246933,
+          "content": " (Motor Running):\\\\\\\\noWhile the motor is running (MotorOn is TRUE), the system continuously monitors the SpeedSensor and SafetySensor. If either the speed exceeds the SpeedLimitor the SafetySensor becomes FALSE, the MotorOn output must be immediately set to FALSE, and the BrakeOn output must be immediately set to TRUE.\\\\\\\\n\\\\uf0b7Default State (Fail-Safe):\\\\\\\\noThe BrakeOn output should have a de"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "question_count": 8,
+    "evidence_hit_rate": 1.0,
+    "all_evidence_sources_rate": 1.0,
+    "generation_statuses": {
+      "not_configured": 8
+    }
+  }
+}

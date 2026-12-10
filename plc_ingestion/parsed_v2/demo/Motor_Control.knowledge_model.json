@@ -1,0 +1,483 @@
+{
+  "entities": [
+    {
+      "id": "plc:98c9a9ee3f0f70ab/record",
+      "type": "PLCRecord",
+      "properties": {
+        "record_id": "98c9a9ee3f0f70ab",
+        "source": "PLC demo input",
+        "file": "Motor_Control.st",
+        "language": "ST",
+        "status": "ok"
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "type": "POU",
+      "properties": {
+        "name": "Motor_Control",
+        "kind": "PROGRAM",
+        "signature": "PROGRAM Motor_Control",
+        "return_type": null,
+        "lines": {
+          "start": 1,
+          "end": 21
+        }
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/variable/start_button",
+      "type": "Variable",
+      "properties": {
+        "name": "Start_Button",
+        "data_type": "BOOL",
+        "type_class": "elementary",
+        "section": "VAR",
+        "initial": null,
+        "address": null,
+        "declared": true
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/variable/stop_button",
+      "type": "Variable",
+      "properties": {
+        "name": "Stop_Button",
+        "data_type": "BOOL",
+        "type_class": "elementary",
+        "section": "VAR",
+        "initial": null,
+        "address": null,
+        "declared": true
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/variable/emergency_stop",
+      "type": "Variable",
+      "properties": {
+        "name": "Emergency_Stop",
+        "data_type": "BOOL",
+        "type_class": "elementary",
+        "section": "VAR",
+        "initial": null,
+        "address": null,
+        "declared": true
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_1",
+      "type": "Variable",
+      "properties": {
+        "name": "Motor_1",
+        "data_type": "BOOL",
+        "type_class": "elementary",
+        "section": "VAR",
+        "initial": "FALSE",
+        "address": null,
+        "declared": true
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/variable/run_timer",
+      "type": "Variable",
+      "properties": {
+        "name": "Run_Timer",
+        "data_type": "TON",
+        "type_class": "standard_fb",
+        "section": "VAR",
+        "initial": null,
+        "address": null,
+        "declared": true
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_running",
+      "type": "Variable",
+      "properties": {
+        "name": "Motor_Running",
+        "data_type": "BOOL",
+        "type_class": "elementary",
+        "section": "VAR",
+        "initial": null,
+        "address": null,
+        "declared": true
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/call/run_timer",
+      "type": "FunctionBlockInvocation",
+      "properties": {
+        "name": "Run_Timer",
+        "instance": "Run_Timer",
+        "function_block_type": "TON",
+        "arguments": [
+          {
+            "name": "IN",
+            "operator": ":=",
+            "value": "Motor_1"
+          },
+          {
+            "name": "PT",
+            "operator": ":=",
+            "value": "T#10s"
+          }
+        ],
+        "kind": "fb_instance",
+        "resolved": true,
+        "resolved_in": "POU variable declaration"
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/condition/0",
+      "type": "LogicCondition",
+      "properties": {
+        "expression": "Start_Button AND NOT Emergency_Stop AND NOT Stop_Button",
+        "label": "IF"
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/assignment/0",
+      "type": "Assignment",
+      "properties": {
+        "target": "Motor_1",
+        "operator": ":=",
+        "value": "TRUE",
+        "branch": "THEN",
+        "branch_condition": "Start_Button AND NOT Emergency_Stop AND NOT Stop_Button",
+        "branch_path": "Start_Button AND NOT Emergency_Stop AND NOT Stop_Button",
+        "line": 12
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/condition/1",
+      "type": "LogicCondition",
+      "properties": {
+        "expression": "NOT (Start_Button AND NOT Emergency_Stop AND NOT Stop_Button)",
+        "label": "ELSE"
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/assignment/1",
+      "type": "Assignment",
+      "properties": {
+        "target": "Motor_1",
+        "operator": ":=",
+        "value": "FALSE",
+        "branch": "ELSE",
+        "branch_condition": "NOT (Start_Button AND NOT Emergency_Stop AND NOT Stop_Button)",
+        "branch_path": "NOT (Start_Button AND NOT Emergency_Stop AND NOT Stop_Button)",
+        "line": 14
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/assignment/2",
+      "type": "Assignment",
+      "properties": {
+        "target": "Motor_Running",
+        "operator": ":=",
+        "value": "Run_Timer.Q",
+        "branch": "SEQUENTIAL",
+        "branch_condition": null,
+        "branch_path": null,
+        "line": 19
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/timer_invocation/run_timer",
+      "type": "TimerInvocation",
+      "properties": {
+        "instance": "Run_Timer",
+        "type": "TON",
+        "input": "Motor_1",
+        "preset": "T#10s",
+        "invocations": 1
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/variable/t%2310s",
+      "type": "TimerValue",
+      "properties": {
+        "name": "T#10s",
+        "declared": false
+      }
+    },
+    {
+      "id": "plc:98c9a9ee3f0f70ab/pou/0/field/run_timer.q",
+      "type": "FunctionBlockOutput",
+      "properties": {
+        "expression": "Run_Timer.Q"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "plc:demo-rel/0",
+      "type": "HAS_POU",
+      "source": "plc:98c9a9ee3f0f70ab/record",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/1",
+      "type": "HAS_VARIABLE",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/start_button",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/2",
+      "type": "HAS_VARIABLE",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/stop_button",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/3",
+      "type": "HAS_VARIABLE",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/emergency_stop",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/4",
+      "type": "HAS_VARIABLE",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_1",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/5",
+      "type": "HAS_VARIABLE",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/run_timer",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/6",
+      "type": "HAS_VARIABLE",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_running",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/7",
+      "type": "READS",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/emergency_stop",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/8",
+      "type": "READS",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_1",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/9",
+      "type": "READS",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/run_timer",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/10",
+      "type": "READS",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/start_button",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/11",
+      "type": "READS",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/stop_button",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/12",
+      "type": "WRITES",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_1",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/13",
+      "type": "WRITES",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_running",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/14",
+      "type": "INVOCATION_INSTANCE",
+      "source": "plc:98c9a9ee3f0f70ab/call/run_timer",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/run_timer",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/15",
+      "type": "INVOKES_FUNCTION_BLOCK",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/call/run_timer",
+      "properties": {
+        "kind": "fb_instance",
+        "count": 1
+      }
+    },
+    {
+      "id": "plc:demo-rel/16",
+      "type": "HAS_CONDITION",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/condition/0",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/17",
+      "type": "USES_IN_CONDITION",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/condition/0",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/start_button",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/18",
+      "type": "USES_IN_CONDITION",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/condition/0",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/stop_button",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/19",
+      "type": "USES_IN_CONDITION",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/condition/0",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/emergency_stop",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/20",
+      "type": "HAS_ASSIGNMENT",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/assignment/0",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/21",
+      "type": "ASSIGNMENT_TARGET",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/assignment/0",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_1",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/22",
+      "type": "CONTROLLED_BY",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/assignment/0",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/condition/0",
+      "properties": {
+        "branch": "THEN",
+        "condition": "Start_Button AND NOT Emergency_Stop AND NOT Stop_Button",
+        "path": "Start_Button AND NOT Emergency_Stop AND NOT Stop_Button"
+      }
+    },
+    {
+      "id": "plc:demo-rel/23",
+      "type": "HAS_CONDITION",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/condition/1",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/24",
+      "type": "HAS_ASSIGNMENT",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/assignment/1",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/25",
+      "type": "ASSIGNMENT_TARGET",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/assignment/1",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_1",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/26",
+      "type": "CONTROLLED_BY",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/assignment/1",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/condition/1",
+      "properties": {
+        "branch": "ELSE",
+        "condition": "NOT (Start_Button AND NOT Emergency_Stop AND NOT Stop_Button)",
+        "path": "NOT (Start_Button AND NOT Emergency_Stop AND NOT Stop_Button)"
+      }
+    },
+    {
+      "id": "plc:demo-rel/27",
+      "type": "HAS_ASSIGNMENT",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/assignment/2",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/28",
+      "type": "ASSIGNMENT_TARGET",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/assignment/2",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_running",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/29",
+      "type": "INVOKES_TIMER",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/motor_control",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/timer_invocation/run_timer",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/30",
+      "type": "REPRESENTS_INVOCATION",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/timer_invocation/run_timer",
+      "target": "plc:98c9a9ee3f0f70ab/call/run_timer",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/31",
+      "type": "TIMER_INSTANCE",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/timer_invocation/run_timer",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/run_timer",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/32",
+      "type": "TIMER_INPUT",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/timer_invocation/run_timer",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_1",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/33",
+      "type": "TIMER_PRESET",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/timer_invocation/run_timer",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/t%2310s",
+      "properties": {}
+    },
+    {
+      "id": "plc:demo-rel/34",
+      "type": "FIELD_OF",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/field/run_timer.q",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/variable/run_timer",
+      "properties": {
+        "field": "Q"
+      }
+    },
+    {
+      "id": "plc:demo-rel/35",
+      "type": "ASSIGNED_FROM",
+      "source": "plc:98c9a9ee3f0f70ab/pou/0/variable/motor_running",
+      "target": "plc:98c9a9ee3f0f70ab/pou/0/field/run_timer.q",
+      "properties": {}
+    }
+  ],
+  "summary": {
+    "entities": 17,
+    "relationships": 36
+  }
+}

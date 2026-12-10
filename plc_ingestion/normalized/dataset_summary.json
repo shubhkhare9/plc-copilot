@@ -1,0 +1,21 @@
+{
+    "total_records": 7472,
+    "records_by_source": {
+        "Agents4PLC": 4785,
+        "PLC-BEAD": 2687
+    },
+    "images_by_source": {
+        "Milk-Pasteurisation": 4,
+        "PLC-BEAD": 1
+    },
+    "sources": 2,
+    "languages_detected": 3,
+    "total_lines": 257720,
+    "total_characters": 5325197,
+    "unknown_language_records": 4721,
+    "code_records_by_source": {
+        "Agents4PLC": 69,
+        "PLC-BEAD": 2682
+    },
+    "deduplicated_records": 2836
+}

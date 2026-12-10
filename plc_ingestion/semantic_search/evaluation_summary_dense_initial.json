@@ -1,0 +1,12 @@
+{
+  "query_count": 12,
+  "mean_precision_at_5": 0.15,
+  "mean_recall_at_5": 0.5972222222222222,
+  "mean_latency_ms": 10.748333333333333,
+  "median_latency_ms": 10.625,
+  "max_latency_ms": 14.16,
+  "latency_scope": "warm query embedding plus vector retrieval; initial model/index loading excluded",
+  "index_backend": "faiss",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "evaluation_scope": "12 manually labeled source passages in the Week 9 sample docs and selected normalized PLC programs"
+}

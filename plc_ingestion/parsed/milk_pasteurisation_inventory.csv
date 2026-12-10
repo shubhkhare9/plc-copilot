@@ -1,0 +1,7 @@
+source,relative_path,file_name,extension,size_bytes
+Milk-Pasteurisation,openplc/variable-table/.gitkeep,.gitkeep,[no extension],1
+Milk-Pasteurisation,openplc/variable-table/ProcessControl_variable_table_full.png,ProcessControl_variable_table_full.png,.png,1080484
+Milk-Pasteurisation,openplc/variable-table/ScaleAnalog variable table.JPG,ScaleAnalog variable table.JPG,.jpg,25232
+Milk-Pasteurisation,openplc/variable-table/TankLevel_variable_table_full.png,TankLevel_variable_table_full.png,.png,1524297
+Milk-Pasteurisation,openplc/ladder-logic/.gitkeep,.gitkeep,[no extension],1
+Milk-Pasteurisation,openplc/ladder-logic/milk_Pasteurization_plant_ladder_diagram_full.png,milk_Pasteurization_plant_ladder_diagram_full.png,.png,1832131

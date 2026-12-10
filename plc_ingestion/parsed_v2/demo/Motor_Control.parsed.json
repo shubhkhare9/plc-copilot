@@ -1,0 +1,358 @@
+{
+  "schema_version": "plc-parsed/2.0",
+  "record_id": "98c9a9ee3f0f70ab",
+  "source": "PLC demo input",
+  "origin": {
+    "file": "Motor_Control.st",
+    "row": null,
+    "extension": ".st"
+  },
+  "format": "st_program",
+  "language": "ST",
+  "status": "ok",
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "pous": 1,
+    "types": 0,
+    "configurations": 0,
+    "variables": 6,
+    "statements": 5,
+    "loc": {
+      "total": 22,
+      "code": 17,
+      "comment": 0,
+      "blank": 5
+    },
+    "max_cyclomatic_complexity": 2,
+    "timers": 1,
+    "state_machines": 0
+  },
+  "pous": [
+    {
+      "kind": "PROGRAM",
+      "name": "Motor_Control",
+      "return_type": null,
+      "extends": null,
+      "description": null,
+      "body_language": "ST",
+      "lines": {
+        "start": 1,
+        "end": 21
+      },
+      "signature": "PROGRAM Motor_Control",
+      "interface": {
+        "inputs": [],
+        "outputs": [],
+        "in_outs": [],
+        "locals": [
+          {
+            "name": "Start_Button",
+            "type": "BOOL"
+          },
+          {
+            "name": "Stop_Button",
+            "type": "BOOL"
+          },
+          {
+            "name": "Emergency_Stop",
+            "type": "BOOL"
+          },
+          {
+            "name": "Motor_1",
+            "type": "BOOL"
+          },
+          {
+            "name": "Run_Timer",
+            "type": "TON"
+          },
+          {
+            "name": "Motor_Running",
+            "type": "BOOL"
+          }
+        ],
+        "temps": [],
+        "externals": []
+      },
+      "variables": [
+        {
+          "name": "Start_Button",
+          "type": "BOOL",
+          "type_class": "elementary",
+          "section": "VAR",
+          "qualifiers": [],
+          "initial": null,
+          "address": null,
+          "description": null,
+          "line": 3
+        },
+        {
+          "name": "Stop_Button",
+          "type": "BOOL",
+          "type_class": "elementary",
+          "section": "VAR",
+          "qualifiers": [],
+          "initial": null,
+          "address": null,
+          "description": null,
+          "line": 4
+        },
+        {
+          "name": "Emergency_Stop",
+          "type": "BOOL",
+          "type_class": "elementary",
+          "section": "VAR",
+          "qualifiers": [],
+          "initial": null,
+          "address": null,
+          "description": null,
+          "line": 5
+        },
+        {
+          "name": "Motor_1",
+          "type": "BOOL",
+          "type_class": "elementary",
+          "section": "VAR",
+          "qualifiers": [],
+          "initial": "FALSE",
+          "address": null,
+          "description": null,
+          "line": 6
+        },
+        {
+          "name": "Run_Timer",
+          "type": "TON",
+          "type_class": "standard_fb",
+          "section": "VAR",
+          "qualifiers": [],
+          "initial": null,
+          "address": null,
+          "description": null,
+          "line": 7
+        },
+        {
+          "name": "Motor_Running",
+          "type": "BOOL",
+          "type_class": "elementary",
+          "section": "VAR",
+          "qualifiers": [],
+          "initial": null,
+          "address": null,
+          "description": null,
+          "line": 8
+        }
+      ],
+      "metrics": {
+        "loc": {
+          "total": 21,
+          "code": 17,
+          "comment": 0,
+          "blank": 4
+        },
+        "variables": 6,
+        "inputs": 0,
+        "outputs": 0,
+        "statements": 5,
+        "assignments": 3,
+        "calls": 1,
+        "cyclomatic_complexity": 2,
+        "max_nesting": 1,
+        "ast_nodes": 26
+      },
+      "control_flow": {
+        "if": 1,
+        "else": 1
+      },
+      "calls": [
+        {
+          "name": "Run_Timer",
+          "kind": "fb_instance",
+          "type": "TON",
+          "count": 1
+        }
+      ],
+      "data_flow": {
+        "reads": [
+          "Emergency_Stop",
+          "Motor_1",
+          "Run_Timer",
+          "Start_Button",
+          "Stop_Button"
+        ],
+        "writes": [
+          "Motor_1",
+          "Motor_Running"
+        ]
+      },
+      "unused_variables": [],
+      "patterns": {
+        "timers": [
+          {
+            "instance": "Run_Timer",
+            "type": "TON",
+            "preset": "T#10s",
+            "input": "Motor_1",
+            "invocations": 1
+          }
+        ],
+        "counters": [],
+        "edge_detectors": [],
+        "bistables": [],
+        "fb_instances": [],
+        "state_machines": [],
+        "io_mapping": [],
+        "direct_addresses": [],
+        "retained": [],
+        "constants": [],
+        "flags": {
+          "uses_loops": false,
+          "uses_case": false,
+          "uses_pointers": false,
+          "uses_strings": false,
+          "uses_arrays": false
+        }
+      },
+      "body": [
+        {
+          "type": "If",
+          "cond": {
+            "type": "BinOp",
+            "op": "AND",
+            "left": {
+              "type": "BinOp",
+              "op": "AND",
+              "left": {
+                "type": "Var",
+                "name": "Start_Button"
+              },
+              "right": {
+                "type": "UnOp",
+                "op": "NOT",
+                "operand": {
+                  "type": "Var",
+                  "name": "Emergency_Stop"
+                }
+              }
+            },
+            "right": {
+              "type": "UnOp",
+              "op": "NOT",
+              "operand": {
+                "type": "Var",
+                "name": "Stop_Button"
+              }
+            }
+          },
+          "then": [
+            {
+              "type": "Assign",
+              "target": {
+                "type": "Var",
+                "name": "Motor_1"
+              },
+              "value": {
+                "type": "Literal",
+                "kind": "bool",
+                "value": "TRUE"
+              },
+              "line": 12
+            }
+          ],
+          "elsif": [],
+          "else": [
+            {
+              "type": "Assign",
+              "target": {
+                "type": "Var",
+                "name": "Motor_1"
+              },
+              "value": {
+                "type": "Literal",
+                "kind": "bool",
+                "value": "FALSE"
+              },
+              "line": 14
+            }
+          ],
+          "line": 11
+        },
+        {
+          "type": "CallStmt",
+          "call": {
+            "type": "Call",
+            "name": "Run_Timer",
+            "callee": {
+              "type": "Var",
+              "name": "Run_Timer"
+            },
+            "args": [
+              {
+                "type": "Arg",
+                "name": "IN",
+                "op": ":=",
+                "value": {
+                  "type": "Var",
+                  "name": "Motor_1"
+                }
+              },
+              {
+                "type": "Arg",
+                "name": "PT",
+                "op": ":=",
+                "value": {
+                  "type": "Literal",
+                  "kind": "typed",
+                  "value": "T#10s"
+                }
+              }
+            ]
+          },
+          "line": 17,
+          "invocation": {
+            "type": "FunctionBlockInvocation",
+            "instance": "Run_Timer",
+            "function_block_type": "TON",
+            "arguments": [
+              {
+                "name": "IN",
+                "operator": ":=",
+                "value": "Motor_1"
+              },
+              {
+                "name": "PT",
+                "operator": ":=",
+                "value": "T#10s"
+              }
+            ],
+            "line": 17
+          }
+        },
+        {
+          "type": "Assign",
+          "target": {
+            "type": "Var",
+            "name": "Motor_Running"
+          },
+          "value": {
+            "type": "Field",
+            "base": {
+              "type": "Var",
+              "name": "Run_Timer"
+            },
+            "field": "Q"
+          },
+          "line": 19
+        }
+      ],
+      "ast_status": "ok",
+      "internal_references": []
+    }
+  ],
+  "types": [],
+  "configurations": [],
+  "global_variables": [],
+  "fragment": null,
+  "spec": null,
+  "text": null,
+  "row_metadata": null
+}

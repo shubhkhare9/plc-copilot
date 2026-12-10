@@ -1,0 +1,3 @@
+[submodule "benchmarks/esbmc-plc-benchmark-suite"]
+	path = benchmarks/esbmc-plc-benchmark-suite
+	url = https://github.com/pierredantas/esbmc-plc-benchmark-suite.git

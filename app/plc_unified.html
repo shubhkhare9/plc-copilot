@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Powered PLC Intelligence Copilot</title>
+<style>
+:root{--navy:#102a43;--teal:#147d92;--bg:#f3f6f8;--line:#dbe4ea;--muted:#64758b}*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:#183247}nav{height:64px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:28px}nav strong{font-size:17px;color:var(--navy)}nav button{border:0;background:none;color:#53687a;padding:22px 8px;cursor:pointer}nav button.active{color:var(--teal);border-bottom:3px solid var(--teal);font-weight:700}.shell{max-width:1380px;margin:auto;padding:24px}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:260px 1fr;gap:18px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.card{cursor:pointer}.card h3{margin:0 0 4px}.muted{color:var(--muted)}textarea,input,select{width:100%;border:1px solid #cbd7e0;border-radius:8px;padding:10px;font:inherit}textarea{min-height:280px;font-family:ui-monospace,monospace}.toolbar{display:flex;gap:8px;margin:10px 0}.toolbar button,.primary{border:0;border-radius:8px;background:var(--teal);color:white;padding:10px 14px;font-weight:700;cursor:pointer}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.results{max-height:520px;overflow:auto}.item{border-bottom:1px solid var(--line);padding:10px 0}.item:last-child{border:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7fafb;padding:12px;border-radius:8px}.tag{display:inline-block;background:#eaf4f6;color:#23556a;border-radius:999px;padding:3px 8px;font-size12px;margin:3px}.answer{border-left:4px solid var(--teal);padding:14px;background:#faffff}.error{border-left-color:#c88b20}.hidden{display:none}@media(max-width:900px){.grid,.two,.three,.cards{grid-template-columns:1fr}nav{overflow:auto}.cards{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<nav><strong>PLC Intelligence Copilot</strong><div><button class="active" data-view="dashboard">Dashboard</button><button data-view="projects">Project Ingestion</button><button data-view="explorer">Code Explorer</button><button data-view="graph">Relationship Explorer</button><button data-view="chat">Engineering RAG</button><button data-view="ir">Unified IR</button></div></nav>
+<div class="shell">
+<section id="dashboard" class="view active"><h1>PLC Engineering Workspace</h1><p class="muted">One workspace for source parsing, code relationships, engineering retrieval and evidence-grounded answers.</p><div class="cards"><article class="card" data-go="projects"><h3>Project Ingestion</h3><span class="muted">ST, Ladder XML, documentation</span></article><article class="card" data-go="explorer"><h3>Code Explorer</h3><span class="muted">Variables, rungs, assignments</span></article><article class="card" data-go="graph"><h3>Knowledge Graph</h3><span class="muted">Entities and grounded links</span></article><article class="card" data-go="chat"><h3>Engineering RAG</h3><span class="muted">Dense, BM25, RRF and graph evidence</span></article></div></section>
+<section id="projects" class="view"><h1>Project Ingestion</h1><div class="grid"><aside class="panel"><h3>Workspace</h3><input id="workspaceName" placeholder="Project name"><button class="primary" id="createWorkspace">Create</button><div id="workspaces"></div></aside><div class="panel"><h3>Add source</h3><input id="sourceName" placeholder="Motor_Control.st or Ladder.xml"><textarea id="sourceText" placeholder="Paste Structured Text or PLCopen XML here"></textarea><div class="toolbar"><button class="primary" id="saveParse">Parse and save</button><span id="parseStatus" class="muted"></span></div></div></div></section>
+<section id="explorer" class="view"><h1>PLC Code Explorer</h1><div class="two"><div class="panel"><h3>ST / Ladder source</h3><textarea id="explorerSource" placeholder="Paste source"></textarea><input id="explorerName" value="Motor_Control.st"><div class="toolbar"><button class="primary" id="exploreSource">Parse</button><button id="exportIR">Export JSON</button></div></div><div class="panel"><h3>Parsed result</h3><div id="explorerResult" class="results"></div></div></div></section>
+<section id="graph" class="view"><h1>Relationship Explorer</h1><div class="toolbar"><input id="graphQuery" placeholder="Search Motor_1, Emergency_Stop, TON, or a variable"><button class="primary" id="runGraph">Explore</button></div><div class="two"><div class="panel"><h3>Entities</h3><div id="graphEntities" class="results"></div></div><div class="panel"><h3>Relationships</h3><div id="graphRelations" class="results"></div></div></div></section>
+<section id="chat" class="view"><h1>Engineering RAG Chatbot</h1><div class="toolbar"><input id="ragQuestion" placeholder="Ask a technical or project code question"><label><input id="generateAnswer" type="checkbox" checked> Generate answer</label><button class="primary" id="askRag">Ask</button></div><div id="ragAnswer"></div><div class="three"><div class="panel"><h3>Dense</h3><div id="denseResults" class="results"></div></div><div class="panel"><h3>BM25</h3><div id="bm25Results" class="results"></div></div><div class="panel"><h3>RRF + Graph</h3><div id="rrfResults" class="results"></div></div></div></section>
+<section id="ir" class="view"><h1>Unified PLC IR</h1><div class="two"><div class="panel"><h3>IR summary</h3><div id="irSummary"></div></div><div class="panel"><h3>IR JSON</h3><pre id="irJson" class="results"></pre></div></div></section>
+</div>
+<script>
+function $(selector) { return document.querySelector(selector); }
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function(character) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character];
+  });
+}
+async function api(url, options) {
+  options = options || {};
+  options.headers = {'Content-Type':'application/json'};
+  const response = await fetch(url, options);
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || result.message || 'Request failed');
+  return result;
+}
+let activeWorkspace = null;
+let lastIR = null;
+function show(viewName) {
+  document.querySelectorAll('.view').forEach(function(view) {
+    view.classList.toggle('active', view.id === viewName);
+  });
+  document.querySelectorAll('nav button').forEach(function(button) {
+    button.classList.toggle('active', button.dataset.view === viewName);
+  });
+}
+document.querySelectorAll('nav button').forEach(function(button) {
+  button.onclick = function() { show(button.dataset.view); };
+});
+document.querySelectorAll('[data-go]').forEach(function(card) {
+  card.onclick = function() { show(card.dataset.go); };
+});
+async function refreshWorkspaces() {
+  const workspaces = await api('/api/workspaces');
+  $('#workspaces').innerHTML = workspaces.map(function(workspace) {
+    return '<div class="item"><b>' + esc(workspace.name) + '</b><br><span class="muted">' + esc(workspace.id) + ' · ' + workspace.sources.length + ' source(s)</span></div>';
+  }).join('') || '<p class="muted">No workspaces yet</p>';
+}
+$('#createWorkspace').onclick = async function() {
+  try {
+    const workspace = await api('/api/workspaces', {method:'POST', body:JSON.stringify({name:$('#workspaceName').value})});
+    activeWorkspace = workspace.id;
+    await refreshWorkspaces();
+    $('#parseStatus').textContent = 'Workspace active: ' + workspace.id;
+  } catch (error) { $('#parseStatus').textContent = error.message; }
+};
+$('#saveParse').onclick = async function() {
+  try {
+    if (!activeWorkspace) throw new Error('Create a workspace first');
+    const filename = $('#sourceName').value || 'source.st';
+    const content = $('#sourceText').value;
+    const result = await api('/api/workspaces/' + encodeURIComponent(activeWorkspace) + '/parse', {method:'POST',body:JSON.stringify({filename:filename,content:content})});
+    lastIR = result.ir;
+    await refreshWorkspaces();
+    $('#parseStatus').textContent = result.status || 'Parsed';
+    showResult(result);
+  } catch (error) { $('#parseStatus').textContent = error.message; }
+};
+function showResult(result) {
+  let html = '<div class="tag">' + esc(result.language || 'unknown') + '</div><div class="tag">' + esc(result.status || 'unknown') + '</div>';
+  (result.errors || []).forEach(function(error) { html += '<div class="item error">' + esc(error.code) + ': ' + esc(error.message) + '</div>'; });
+  (result.variables || []).forEach(function(variable) { html += '<div class="item"><b>' + esc(variable.name) + '</b> · ' + esc(variable.type || variable.data_type || '') + '</div>'; });
+  (result.rungs || []).forEach(function(rung) { html += '<div class="item"><b>Rung ' + esc(rung.rung_number) + '</b><br>' + esc(rung.expression || '') + '</div>'; });
+  $('#explorerResult').innerHTML = html;
+}
+$('#exploreSource').onclick = async function() {
+  try {
+    const result = await api('/api/parse', {method:'POST',body:JSON.stringify({filename:$('#explorerName').value,content:$('#explorerSource').value})});
+    lastIR = result.ir;
+    showResult(result);
+    $('#irSummary').innerHTML = '<p><b>' + result.ir.elements.length + '</b> IR elements</p><p><b>' + result.ir.relationships.length + '</b> relationships</p><p><b>' + (result.ir_validation.valid ? 'Valid' : 'Validation issues') + '</b></p>';
+    $('#irJson').textContent = JSON.stringify(result.ir, null, 2);
+  } catch (error) {
+    showResult({language:'unknown',status:'failed',errors:[{code:'request_error',message:error.message}]});
+  }
+};
+$('#exportIR').onclick = function() {
+  if (!lastIR) { alert('Parse a source first'); return; }
+  const blob = new Blob([JSON.stringify(lastIR, null, 2)], {type:'application/json'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob); link.download = 'unified-plc-ir.json'; link.click(); URL.revokeObjectURL(link.href);
+};
+$('#runGraph').onclick = async function() {
+  try {
+    const result = await api('/api/graph/query', {method:'POST',body:JSON.stringify({query:$('#graphQuery').value})});
+    $('#graphEntities').innerHTML = (result.nodes || []).map(function(node) {
+      const properties = node.properties || {};
+      return '<div class="item"><b>' + esc(properties.name || properties.instance || node.id) + '</b><br><span class="muted">' + esc(node.type) + '</span></div>';
+    }).join('') || '<p class="muted">No entities found</p>';
+    $('#graphRelations').innerHTML = (result.relationships || []).map(function(edge) {
+      return '<div class="item"><b>' + esc(edge.type) + '</b><br>' + esc(edge.source) + ' → ' + esc(edge.target) + '</div>';
+    }).join('') || '<p class="muted">No relationships found</p>';
+  } catch (error) { $('#graphRelations').innerHTML = '<p>' + esc(error.message) + '</p>'; }
+};
+function evidence(items) {
+  return (items || []).map(function(item) {
+    const title = item.document_title || item.source_file || item.entity_id || 'Evidence';
+    const content = item.content || JSON.stringify(item.properties || {}, null, 2);
+    return '<div class="item"><b>' + esc(title) + '</b><br><span class="muted">' + esc(item.source_file || item.source_url || '') + '</span><pre>' + esc(content) + '</pre></div>';
+  }).join('') || '<p class="muted">No evidence</p>';
+}
+$('#askRag').onclick = async function() {
+  try {
+    $('#ragAnswer').innerHTML = '<p class="muted">Retrieving evidence…</p>';
+    const result = await api('/api/rag/ask', {method:'POST',body:JSON.stringify({question:$('#ragQuestion').value,generate:$('#generateAnswer').checked,workspace_id:activeWorkspace})});
+    const generation = result.generation || {};
+    const errorClass = generation.status === 'api_error' ? 'error' : '';
+    $('#ragAnswer').innerHTML = '<div class="answer ' + errorClass + '"><b>' + esc(generation.status || 'retrieval') + '</b><p>' + esc(generation.answer || generation.message || 'Retrieval-only mode') + '</p></div>';
+    $('#denseResults').innerHTML = evidence(result.retrieval && result.retrieval.dense ? result.retrieval.dense.results : []);
+    $('#bm25Results').innerHTML = evidence(result.retrieval && result.retrieval.bm25 ? result.retrieval.bm25.results : []);
+    const hybrid = result.retrieval && result.retrieval.hybrid ? result.retrieval.hybrid.results : [];
+    const graph = result.retrieval && result.retrieval.graph ? (result.retrieval.graph.annotated_raw_evidence || []) : [];
+    $('#rrfResults').innerHTML = evidence(hybrid).concat(evidence(graph));
+  } catch (error) { $('#ragAnswer').innerHTML = '<div class="answer error">' + esc(error.message) + '</div>'; }
+};
+refreshWorkspaces().catch(function(error) { $('#workspaces').textContent = error.message; });
+</script></body></html>

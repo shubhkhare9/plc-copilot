@@ -1,0 +1,22 @@
+{
+  "question": "In the MELSEC iQ-R program design manual, how does a function block differ from a function?",
+  "provider": "ollama",
+  "model": "qwen2.5:3b",
+  "timeout_seconds": 5,
+  "status": "api_error",
+  "answer": null,
+  "message": "Cannot reach Ollama at http://127.0.0.1:11434. Start Ollama, then run `ollama pull qwen2.5:3b`. Details: timed out",
+  "retrieved_citations": [
+    {
+      "id": "S1",
+      "chunk_id": "chunk:e75c71576a3010fb32",
+      "source_file": "plc_ingestion/rag_v1/data/acquired/mitsubishi-iq-r-program-design.pdf",
+      "document_title": "MELSEC iQ-R Programming Manual (Program Design)",
+      "page_number": 23,
+      "section_name": "3.3 Function Blocks (FB)",
+      "source_url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh081265eng/sh081265engq.pdf",
+      "publisher": "Mitsubishi Electric"
+    }
+  ],
+  "evidence_excerpt": "A function block can hold values in variables and thus can hold input states and processing results. A function block uses the value it holds for the next processing and therefore it does not always output the same result even with the same input value."
+}

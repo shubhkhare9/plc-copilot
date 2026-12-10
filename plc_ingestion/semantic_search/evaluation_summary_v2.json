@@ -1,0 +1,13 @@
+{
+  "query_count": 7,
+  "mean_precision_at_5": 0.7714285714285715,
+  "max_possible_precision_at_5_from_labels": 0.7999999999999999,
+  "dense_baseline_precision_at_5": 0.6,
+  "precision_at_5_delta": 0.17142857142857149,
+  "target_precision_at_5": 0.7,
+  "target_met": true,
+  "label_count": 273,
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "retrieval_method": "dense cosine + BM25 reciprocal-rank fusion",
+  "evaluation_scope": "Seven manually reviewed queries, including broader multi-evidence information needs and targeted fact-finding checks; not directly comparable to the original 12-query evaluation."
+}

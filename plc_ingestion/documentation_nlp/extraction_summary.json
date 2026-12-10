@@ -1,0 +1,38 @@
+{
+  "schema_version": "engineering-entity-extraction/1.0",
+  "input_documents": 4,
+  "entity_mentions": 90,
+  "unique_entity_names": 54,
+  "relationships": 2,
+  "linked_existing_plc_variable_mentions": 0,
+  "counts_by_category": {
+    "engineering_action": 11,
+    "equipment": 14,
+    "instrument_tag": 21,
+    "operating_condition": 7,
+    "operational_state": 10,
+    "plc_tag": 13,
+    "sensor": 6,
+    "setpoint_or_threshold": 6,
+    "timer_or_duration": 2
+  },
+  "counts_by_source_type": {
+    "engineering_documentation": 57,
+    "structured_text_comment": 33
+  },
+  "counts_by_extraction_method": {
+    "condition_pattern": 7,
+    "dictionary": 41,
+    "duration_pattern": 2,
+    "identifier_pattern": 13,
+    "tag_pattern": 21,
+    "value_unit_pattern": 6
+  },
+  "limitations": [
+    "Rule and dictionary coverage is bounded by the configured terminology.",
+    "Confidence values are heuristic rule-strength scores, not calibrated probabilities.",
+    "Only exact normalized variable-name matching creates links to V2 entities.",
+    "Relationship extraction is limited to explicit patterns and may miss valid phrasing.",
+    "The included sample set demonstrates the pipeline and is not a representative industrial corpus."
+  ]
+}

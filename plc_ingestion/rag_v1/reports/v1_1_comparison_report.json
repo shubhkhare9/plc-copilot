@@ -1,0 +1,126 @@
+{
+  "deliverable": "PLC RAG Pipeline V1.1",
+  "reused_components": {
+    "week10_embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "week10_vectors_retained": 2327,
+    "retriever": "app/plc_semantic_search.py dense cosine + BM25 reciprocal-rank fusion",
+    "week9_engineering_entity_and_relationship_outputs": true,
+    "week8_parser_and_knowledge_graph_outputs_modified": false
+  },
+  "index": {
+    "vectors": 14451,
+    "source_type_counts": {
+      "plc_code": 2916,
+      "structured_text_comment": 10,
+      "engineering_documentation": 3,
+      "engineering_entity_description": 90,
+      "parser_v2_summary": 11424,
+      "engineering_relationship": 4,
+      "external_documentation": 4
+    },
+    "max_model_sequence_tokens": 256,
+    "maximum_content_tokens": 254,
+    "chunks_over_model_token_limit": 0,
+    "source_chunks_split_for_token_limit": 858,
+    "new_chunks_on_last_ingestion": 0,
+    "repeat_ingestion_duplicate_prevention": "verified; second ingestion added zero chunks"
+  },
+  "baseline_vs_v1_1": {
+    "same_36_question_set": true,
+    "metrics": {
+      "precision_at_5": {
+        "v1_baseline": 0.2777777777777778,
+        "v1_1": 0.2888888888888889,
+        "absolute_change": 0.011111
+      },
+      "recall_at_5": {
+        "v1_baseline": 0.6877314814814814,
+        "v1_1": 0.7456018518518519,
+        "absolute_change": 0.05787
+      },
+      "mrr": {
+        "v1_baseline": 0.8217592592592593,
+        "v1_1": 0.9120370370370371,
+        "absolute_change": 0.090278
+      },
+      "hit_rate_at_5": {
+        "v1_baseline": 0.9166666666666666,
+        "v1_1": 0.9722222222222222,
+        "absolute_change": 0.055556
+      },
+      "mean_latency_ms": {
+        "v1_baseline": 23.08972222222222,
+        "v1_1": 25.72861111111111,
+        "absolute_change": 2.638889
+      }
+    },
+    "baseline_vectors": 13128,
+    "v1_1_vectors": 14451
+  },
+  "independent_holdout": {
+    "dataset_size": 18,
+    "evaluated_questions": 18,
+    "k": 5,
+    "precision_at_5": 0.22222222222222224,
+    "recall_at_5": 0.7222222222222222,
+    "mrr": 0.6703703703703704,
+    "hit_rate_at_5": 0.8888888888888888,
+    "mean_latency_ms": 36.75888888888889,
+    "categories": {
+      "PLC code understanding": 3,
+      "Variable identification": 3,
+      "Timers and function blocks": 3,
+      "PLC documentation": 3,
+      "Industrial sensors and instrumentation": 3,
+      "Multi-source engineering questions": 3
+    },
+    "index_vector_count": 14451,
+    "method": "Independent question set authored after tuning; all expected evidence phrases were checked against current indexed source text before retrieval. Results were not used to tune ranking."
+  },
+  "requested_workflow_checks": {
+    "question_count": 8,
+    "evidence_hit_rate": 1.0,
+    "all_evidence_sources_rate": 1.0,
+    "generation_statuses": {
+      "not_configured": 8
+    }
+  },
+  "answer_generation": {
+    "provider": "OpenAI Responses API",
+    "api_key_configured": true,
+    "live_api_test": {
+      "status": "api_error",
+      "provider": "OpenRouter",
+      "model": "google/gemma-4-31b-it:free",
+      "http_status": 429,
+      "error_code": "429",
+      "message": "Provider returned error; no answer was generated.",
+      "retrieved_evidence_passages": 5,
+      "answer_generated": false,
+      "successful_answer_previously_verified": true,
+      "previous_successful_model": "recursive/flint-v1.0:free"
+    },
+    "offline_tests": "mocked response, invalid citation rejection, insufficient evidence, and missing-key behavior passed"
+  },
+  "technical_reference_audit": [
+    {
+      "file": "codesys_ton.md",
+      "result": "Checked against CODESYS Standard Library 3.5.22.0 online TON page."
+    },
+    {
+      "file": "plcopen_iec61131_3.md",
+      "result": "Checked against PLCopen IEC 61131-3 edition 4.0 (2025) overview."
+    },
+    {
+      "file": "siemens_s7_1200_timers.md",
+      "result": "Checked against official Siemens indexed text for document 36932465, 04/2012, A5E02486680-06; direct PDF fetch returned 403."
+    }
+  ],
+  "limitations": [
+    "The 36-question development benchmark is small and authored against this repository.",
+    "The independent holdout contains 18 authored questions and is not an external domain benchmark.",
+    "A cited live answer was generated previously through OpenRouter (recursive/flint-v1.0:free); the latest request returned HTTP 429, and answer factual quality has not been independently graded.",
+    "Exact NumPy retrieval latency varies by query and machine; measured holdout mean and development mean are reported separately.",
+    "A PDF extraction cannot OCR scanned/image-only manuals."
+  ]
+}

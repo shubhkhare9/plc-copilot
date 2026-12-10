@@ -1,0 +1,13 @@
+# Python libraries used by analysis and ingestion notebooks.
+pandas
+openpyxl
+lxml
+Pillow
+jsonschema
+matplotlib
+pytesseract
+sentence-transformers
+faiss-cpu
+neo4j>=5,<7
+pypdf[crypto]>=5,<7
+certifi>=2024.2.2

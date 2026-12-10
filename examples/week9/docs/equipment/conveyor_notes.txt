@@ -1,0 +1,4 @@
+Conveyor CV201 operating notes
+CV201 starts after Start_PB and runs while the guard is closed. Stop_PB stops the conveyor.
+If Jam_Sensor is active, CV201 enters Fault and the operator must Reset before restart.
+The belt speed setpoint is 1.2 m/s. Maximum motor current threshold is 8.0 A.

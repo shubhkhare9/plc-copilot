@@ -1,0 +1,1336 @@
+{
+  "summary": {
+    "dataset_size": 18,
+    "evaluated_questions": 18,
+    "k": 5,
+    "precision_at_5": 0.22222222222222224,
+    "recall_at_5": 0.7222222222222222,
+    "mrr": 0.6703703703703704,
+    "hit_rate_at_5": 0.8888888888888888,
+    "mean_latency_ms": 36.75888888888889,
+    "categories": {
+      "PLC code understanding": 3,
+      "Variable identification": 3,
+      "Timers and function blocks": 3,
+      "PLC documentation": 3,
+      "Industrial sensors and instrumentation": 3,
+      "Multi-source engineering questions": 3
+    },
+    "index_vector_count": 14451,
+    "method": "Independent question set authored after tuning; all expected evidence phrases were checked against current indexed source text before retrieval. Results were not used to tune ranking."
+  },
+  "results": [
+    {
+      "question_id": "RAGV1-HO-01",
+      "question": "Which function block type is stored in ACTUATOR_UD's func_block variable?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:8054dbb770c22deacb",
+        "chunk:8ee679ab9e345d"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:8ee679ab9e345d",
+        "chunk:8054dbb770c22deacb",
+        "chunk:9e1253b8e30a5665a1",
+        "chunk:e8e67e5796ead38afc",
+        "chunk:b8907527d2bb312659"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 211.89,
+      "top_results": [
+        {
+          "chunk_id": "chunk:8ee679ab9e345d",
+          "source_file": "Source/PLC_Programs/ACTUATOR_UD.ST",
+          "source_type": "plc_code",
+          "program_name": "program0",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5458106398582458,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:8054dbb770c22deacb",
+          "source_file": "Source/PLC_Programs/ACTUATOR_UD.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "program0",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5148463845252991,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:9e1253b8e30a5665a1",
+          "source_file": "Source/GEB/building_ACTUATOR_UD/ACTUATOR_UD.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "program0",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5148463845252991,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:e8e67e5796ead38afc",
+          "source_file": "Source/GEB/building_ACTUATOR_UD/ACTUATOR_UD.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "program0",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.45416146516799927,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:b8907527d2bb312659",
+          "source_file": "Source/GEB/building_ACTUATOR_A/ACTUATOR_A.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "program0",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.6049408316612244,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-02",
+      "question": "Which standard functions does ACOSH call?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:8bd33ab56945f32e95"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:e9a4c940588a3a4fa5",
+        "chunk:8bd33ab56945f32e95",
+        "chunk:f05a6c04902ae6",
+        "chunk:964ee08a14b5d9",
+        "chunk:007881b91b8b092593"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "hit_rate_at_5": 1,
+      "latency_ms": 19.23,
+      "top_results": [
+        {
+          "chunk_id": "chunk:e9a4c940588a3a4fa5",
+          "source_file": "Source/GEB/ACOSH/ACOSH.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "ACOSH",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.6224756240844727,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:8bd33ab56945f32e95",
+          "source_file": "Source/PLC_Programs/ACOSH.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "ACOSH",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.6224756240844727,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:f05a6c04902ae6",
+          "source_file": "Source/GEB/ACOSH/ACOSH.ST",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.48352569341659546,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:964ee08a14b5d9",
+          "source_file": "Source/PLC_Programs/ACOSH.ST",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.44302690029144287,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:007881b91b8b092593",
+          "source_file": "Source/PLC_Programs/CALENDAR_CALC.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "SUN_TIME_Block",
+          "section_name": "Function calls",
+          "source_url": null,
+          "similarity": 0.4235232472419739,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-03",
+      "question": "Which two conversion functions does UDINT_TO_TIME2 apply to its input?",
+      "category": "PLC code understanding",
+      "relevant_chunk_ids": [
+        "chunk:7924ec2688ec68"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:2ac14eeade9827b209",
+        "chunk:52371b136991c290a5",
+        "chunk:2066b03d3c6b39a339",
+        "chunk:9e07a4df644e596d5f",
+        "chunk:7924ec2688ec68"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.2,
+      "hit_rate_at_5": 1,
+      "latency_ms": 30.85,
+      "top_results": [
+        {
+          "chunk_id": "chunk:2ac14eeade9827b209",
+          "source_file": "Source/PLC_Programs/HEAT_METER.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "UDINT_TO_TIME2",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.7151040434837341,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:52371b136991c290a5",
+          "source_file": "Source/GEB/building_HEAT_METER/HEAT_METER.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "UDINT_TO_TIME2",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.7151040434837341,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:2066b03d3c6b39a339",
+          "source_file": "Source/PLC_Programs/AUTORUN.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "UDINT_TO_TIME2",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.7143676280975342,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:9e07a4df644e596d5f",
+          "source_file": "Source/PLC_Programs/ACTUATOR_COIL.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "UDINT_TO_TIME2",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.7143676280975342,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:7924ec2688ec68",
+          "source_file": "Source/PLC_Programs/ACTUATOR_COIL.ST",
+          "source_type": "plc_code",
+          "program_name": "UDINT_TO_TIME2",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.805084228515625,
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-04",
+      "question": "What type is the T_PLC_MS output of T_PLC_MS_block?",
+      "category": "Variable identification",
+      "relevant_chunk_ids": [
+        "chunk:a2b42e454d9a1961d3"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:e40c5391332876",
+        "chunk:0d6c4793d17a74",
+        "chunk:f6c86938b3c3ae",
+        "chunk:d69cf9ee351054",
+        "chunk:e1af35fe1025ebdf36"
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "hit_rate_at_5": 0,
+      "latency_ms": 43.3,
+      "top_results": [
+        {
+          "chunk_id": "chunk:e40c5391332876",
+          "source_file": "Source/GEB/SEQUENCE_4/SEQUENCE_4.ST",
+          "source_type": "plc_code",
+          "program_name": "T_PLC_MS_block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.6284215450286865,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:0d6c4793d17a74",
+          "source_file": "Source/PLC_Programs/GEN_PW2.ST",
+          "source_type": "plc_code",
+          "program_name": "T_PLC_MS_block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.624066948890686,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:f6c86938b3c3ae",
+          "source_file": "Source/PLC_Programs/ACTUATOR_COIL.ST",
+          "source_type": "plc_code",
+          "program_name": "T_PLC_MS_block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5843124389648438,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:d69cf9ee351054",
+          "source_file": "Source/GEB/RTC_2/RTC_2.ST",
+          "source_type": "plc_code",
+          "program_name": "T_PLC_MS_block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5756317973136902,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:e1af35fe1025ebdf36",
+          "source_file": "Source/GEB/sample_project/oscat/Network/MB_SERVER.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "T_PLC_MS_block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5724754333496094,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-05",
+      "question": "What is the declared type of ACOSH input X?",
+      "category": "Variable identification",
+      "relevant_chunk_ids": [
+        "chunk:8bd33ab56945f32e95"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:e9a4c940588a3a4fa5",
+        "chunk:8bd33ab56945f32e95",
+        "chunk:f05a6c04902ae6",
+        "chunk:964ee08a14b5d9",
+        "chunk:75ecce9dd8f6f9c7cb"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "hit_rate_at_5": 1,
+      "latency_ms": 30.37,
+      "top_results": [
+        {
+          "chunk_id": "chunk:e9a4c940588a3a4fa5",
+          "source_file": "Source/GEB/ACOSH/ACOSH.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "ACOSH",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.6044993996620178,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:8bd33ab56945f32e95",
+          "source_file": "Source/PLC_Programs/ACOSH.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "ACOSH",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.6044993996620178,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:f05a6c04902ae6",
+          "source_file": "Source/GEB/ACOSH/ACOSH.ST",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5307645797729492,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:964ee08a14b5d9",
+          "source_file": "Source/PLC_Programs/ACOSH.ST",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4750240445137024,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:75ecce9dd8f6f9c7cb",
+          "source_file": "medium.jsonl#row2991",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.46162909269332886,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-06",
+      "question": "What type is SELF_ACT_TIME in ACTUATOR_COIL_Block?",
+      "category": "Variable identification",
+      "relevant_chunk_ids": [
+        "chunk:90e91991a21d90f1bc"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:38f38cdf12113b",
+        "chunk:16ed8ae59c05993274",
+        "chunk:90e91991a21d90f1bc",
+        "chunk:81a31638d0d7f634f4",
+        "chunk:5e8b41e7f1b1341bba"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit_rate_at_5": 1,
+      "latency_ms": 35.67,
+      "top_results": [
+        {
+          "chunk_id": "chunk:38f38cdf12113b",
+          "source_file": "Source/PLC_Programs/ACTUATOR_COIL.ST",
+          "source_type": "plc_code",
+          "program_name": "ACTUATOR_COIL_Block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.6667020916938782,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:16ed8ae59c05993274",
+          "source_file": "Source/PLC_Programs/TANK_LEVEL.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "ACTUATOR_COIL_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5840029716491699,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:90e91991a21d90f1bc",
+          "source_file": "Source/PLC_Programs/ACTUATOR_COIL.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "ACTUATOR_COIL_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5837021470069885,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:81a31638d0d7f634f4",
+          "source_file": "Source/GEB/building_TANK_LEVEL/TANK_LEVEL.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "ACTUATOR_COIL_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5840029716491699,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:5e8b41e7f1b1341bba",
+          "source_file": "Source/GEB/building_ACTUATOR_COIL/ACTUATOR_COIL.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "ACTUATOR_COIL_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5837021470069885,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-07",
+      "question": "What preset is assigned to the CSV parser watchdog TON?",
+      "category": "Timers and function blocks",
+      "relevant_chunk_ids": [
+        "chunk:10ce08315203d0c928"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:ab652706f53b09",
+        "chunk:d8c998e72800b6fe1d",
+        "chunk:49a018f2b16a852fe0",
+        "chunk:31c927d0cb0d06d110",
+        "chunk:65453b04eb6c287968"
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "hit_rate_at_5": 0,
+      "latency_ms": 29.73,
+      "top_results": [
+        {
+          "chunk_id": "chunk:ab652706f53b09",
+          "source_file": "Source/PLC_Programs/CSV_PARSER_FILE.ST",
+          "source_type": "plc_code",
+          "program_name": "CSV_PARSER_FILE",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4470751881599426,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:d8c998e72800b6fe1d",
+          "source_file": "Source/PLC_Programs/CSV_PARSER_FILE.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "CSV_PARSER_FILE",
+          "section_name": "Function calls",
+          "source_url": null,
+          "similarity": 0.5582948327064514,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:49a018f2b16a852fe0",
+          "source_file": "Source/PLC_Programs/TELNET_LOG.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "TELNET_LOG",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.4641786217689514,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:31c927d0cb0d06d110",
+          "source_file": "Source/PLC_Programs/NET_VAR_CONTROL.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "NET_VAR_CONTROL_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.441752552986145,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:65453b04eb6c287968",
+          "source_file": "Source/PLC_Programs/TANK_LEVEL.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "TONOF",
+          "section_name": "Detected patterns",
+          "source_url": null,
+          "similarity": 0.4189898371696472,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-08",
+      "question": "In SW_RECONFIG_Block, what input and preset are used by timer T1?",
+      "category": "Timers and function blocks",
+      "relevant_chunk_ids": [
+        "chunk:66ca9c4998a9d71473"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:55b73902c4ed747774",
+        "chunk:697513868b706270c5",
+        "chunk:33f1f9a557f0d83554",
+        "chunk:90d4231b62967b2329",
+        "chunk:66ca9c4998a9d71473"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.2,
+      "hit_rate_at_5": 1,
+      "latency_ms": 32.79,
+      "top_results": [
+        {
+          "chunk_id": "chunk:55b73902c4ed747774",
+          "source_file": "Source/PLC_Programs/DIMM_I.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "SW_RECONFIG_Block",
+          "section_name": "Detected patterns",
+          "source_url": null,
+          "similarity": 0.5365967154502869,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:697513868b706270c5",
+          "source_file": "Source/GEB/building_DIMM_I/DIMM_I.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "SW_RECONFIG_Block",
+          "section_name": "Detected patterns",
+          "source_url": null,
+          "similarity": 0.5365967154502869,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:33f1f9a557f0d83554",
+          "source_file": "Source/PLC_Programs/CLICK.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "SW_RECONFIG_Block",
+          "section_name": "Detected patterns",
+          "source_url": null,
+          "similarity": 0.5365967154502869,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:90d4231b62967b2329",
+          "source_file": "Source/GEB/building_SW_RECONFIG/SW_RECONFIG.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "SW_RECONFIG_Block",
+          "section_name": "Detected patterns",
+          "source_url": null,
+          "similarity": 0.5365967154502869,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:66ca9c4998a9d71473",
+          "source_file": "Source/PLC_Programs/SW_RECONFIG.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "SW_RECONFIG_Block",
+          "section_name": "Detected patterns",
+          "source_url": null,
+          "similarity": 0.5365967154502869,
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-09",
+      "question": "What timer output information does the CODESYS TON block expose besides Q?",
+      "category": "Timers and function blocks",
+      "relevant_chunk_ids": [
+        "chunk:4215b6ae47d916adce"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:4215b6ae47d916adce",
+        "chunk:cc30d6368ff9478998",
+        "chunk:90b6d5f9c3552d",
+        "chunk:0acdb9a3ff9e68",
+        "chunk:2005fb4edeef28"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 24.47,
+      "top_results": [
+        {
+          "chunk_id": "chunk:4215b6ae47d916adce",
+          "source_file": "plc_ingestion/rag_v1/data/external/codesys_ton.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "CODESYS Standard Library — TON",
+          "source_url": "https://content.helpme-codesys.com/en/libs/Standard/3.5.22.0/Timer/TON.html",
+          "similarity": 0.6777249574661255,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:cc30d6368ff9478998",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "Siemens S7-1200 — Timer instructions",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/download/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.5691417455673218,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:90b6d5f9c3552d",
+          "source_file": "Source/PLC_Programs/MESSAGE_4R.ST",
+          "source_type": "plc_code",
+          "program_name": "MESSAGE_4R_Block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.44081103801727295,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:0acdb9a3ff9e68",
+          "source_file": "Source/GEB/GEN_RDT/GEN_RDT.ST",
+          "source_type": "plc_code",
+          "program_name": "GEN_RDT_Block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4578879773616791,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:2005fb4edeef28",
+          "source_file": "Source/PLC_Programs/GEN_RDT.ST",
+          "source_type": "plc_code",
+          "program_name": "GEN_RDT_Block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4578879773616791,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-10",
+      "question": "Which IEC 61131 part covers program entry, testing, monitoring and operating-system behavior?",
+      "category": "PLC documentation",
+      "relevant_chunk_ids": [
+        "chunk:246d91e4851009142e"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:246d91e4851009142e",
+        "chunk:46613dbbc21248c3ef",
+        "chunk:46e8d7d3ed9c322b29",
+        "chunk:82810d7873692af29c",
+        "chunk:b6e16b7a1a6c8e74bf"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 22.55,
+      "top_results": [
+        {
+          "chunk_id": "chunk:246d91e4851009142e",
+          "source_file": "plc_ingestion/rag_v1/data/external/plcopen_iec61131_3.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "PLCopen — IEC 61131-3 programming languages",
+          "source_url": "https://www.plcopen.org/standards/logic/iec-61131-3/",
+          "similarity": 0.6467715501785278,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:46613dbbc21248c3ef",
+          "source_file": "Source/GEB/sample_project/readme.txt",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.5370327830314636,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:46e8d7d3ed9c322b29",
+          "source_file": "Source/PLC_Programs/CTRL_PID.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "T_PLC_US_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.4615710973739624,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:82810d7873692af29c",
+          "source_file": "Source/PLC_Programs/FT_IMP.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "T_PLC_US_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.4615710973739624,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:b6e16b7a1a6c8e74bf",
+          "source_file": "Source/PLC_Programs/FT_PID.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "T_PLC_US_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.4615710973739624,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-11",
+      "question": "What do IEC 61131-3 configuration elements support installing?",
+      "category": "PLC documentation",
+      "relevant_chunk_ids": [
+        "chunk:246d91e4851009142e"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:246d91e4851009142e",
+        "chunk:46613dbbc21248c3ef",
+        "chunk:5a323f961c6ed2b971",
+        "chunk:50a549cf4165155e9b",
+        "chunk:941ebfa0aa92376784"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 17.78,
+      "top_results": [
+        {
+          "chunk_id": "chunk:246d91e4851009142e",
+          "source_file": "plc_ingestion/rag_v1/data/external/plcopen_iec61131_3.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "PLCopen — IEC 61131-3 programming languages",
+          "source_url": "https://www.plcopen.org/standards/logic/iec-61131-3/",
+          "similarity": 0.6309102773666382,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:46613dbbc21248c3ef",
+          "source_file": "Source/GEB/sample_project/readme.txt",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.5264543890953064,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:5a323f961c6ed2b971",
+          "source_file": "Source/PLC_Programs/ACTUATOR_2P.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "AUTORUN_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.38649964332580566,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:50a549cf4165155e9b",
+          "source_file": "Source/PLC_Programs/AUTORUN.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "AUTORUN_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.38649964332580566,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:941ebfa0aa92376784",
+          "source_file": "Source/GEB/building_AUTORUN/AUTORUN.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "AUTORUN_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.38649964332580566,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-12",
+      "question": "What communication capability does the PLCopen IEC overview say the standard facilitates?",
+      "category": "PLC documentation",
+      "relevant_chunk_ids": [
+        "chunk:246d91e4851009142e"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:246d91e4851009142e",
+        "chunk:576866dec9485335f5",
+        "chunk:c698682703bcf2cac8",
+        "chunk:50a549cf4165155e9b",
+        "chunk:5a323f961c6ed2b971"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 25.69,
+      "top_results": [
+        {
+          "chunk_id": "chunk:246d91e4851009142e",
+          "source_file": "plc_ingestion/rag_v1/data/external/plcopen_iec61131_3.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "PLCopen — IEC 61131-3 programming languages",
+          "source_url": "https://www.plcopen.org/standards/logic/iec-61131-3/",
+          "similarity": 0.5959680080413818,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:576866dec9485335f5",
+          "source_file": "Source/PLC_Programs/CPOW.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "CPOW_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5279465913772583,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:c698682703bcf2cac8",
+          "source_file": "Source/GEB/CPOW/CPOW.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "CPOW_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5279465913772583,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:50a549cf4165155e9b",
+          "source_file": "Source/PLC_Programs/AUTORUN.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "AUTORUN_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5200626254081726,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:5a323f961c6ed2b971",
+          "source_file": "Source/PLC_Programs/ACTUATOR_2P.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "AUTORUN_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5200626254081726,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-13",
+      "question": "Where is the TT301 temperature sensor located?",
+      "category": "Industrial sensors and instrumentation",
+      "relevant_chunk_ids": [
+        "chunk:314b3030ad1c70",
+        "chunk:4a4d4af612f7e7",
+        "chunk:8cb94b398965c4",
+        "chunk:ade4b0ef206394",
+        "chunk:b19d05ba29b6f2"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:4a4d4af612f7e7",
+        "chunk:314b3030ad1c70",
+        "chunk:a826c08e30798284a6",
+        "chunk:01545c0b35911c8ebb",
+        "chunk:c837835afeab25"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.4,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 15.25,
+      "top_results": [
+        {
+          "chunk_id": "chunk:4a4d4af612f7e7",
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.7007088661193848,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:314b3030ad1c70",
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "source_type": "engineering_documentation",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5255541801452637,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:a826c08e30798284a6",
+          "source_file": "medium.jsonl#row1689",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.41003304719924927,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:01545c0b35911c8ebb",
+          "source_file": "medium.jsonl#row1689",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.317781925201416,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:c837835afeab25",
+          "source_file": "examples/week9/docs/process/tank_level_control.md",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.3824065029621124,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-14",
+      "question": "What kind of sensor is PT202 and which equipment is it on?",
+      "category": "Industrial sensors and instrumentation",
+      "relevant_chunk_ids": [
+        "chunk:314b3030ad1c70",
+        "chunk:35209d41c8e78e",
+        "chunk:60a0b86378d1d9",
+        "chunk:7617c26bd493e3",
+        "chunk:e382a5dfdbf4c9"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:e382a5dfdbf4c9",
+        "chunk:314b3030ad1c70",
+        "chunk:01545c0b35911c8ebb",
+        "chunk:db7cfef6abcef2e481",
+        "chunk:3bced43e1305a2"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.4,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 18.33,
+      "top_results": [
+        {
+          "chunk_id": "chunk:e382a5dfdbf4c9",
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.6525752544403076,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:314b3030ad1c70",
+          "source_file": "examples/week9/docs/instrument_index.md",
+          "source_type": "engineering_documentation",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.6437355875968933,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:01545c0b35911c8ebb",
+          "source_file": "medium.jsonl#row1689",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.3577256202697754,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:db7cfef6abcef2e481",
+          "source_file": "medium.jsonl#row1689",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.3613329529762268,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:3bced43e1305a2",
+          "source_file": "Source/GEB/sample_project/semaphore.fbd",
+          "source_type": "plc_code",
+          "program_name": "semaphore",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.32084980607032776,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-15",
+      "question": "What condition lets conveyor CV201 keep running?",
+      "category": "Industrial sensors and instrumentation",
+      "relevant_chunk_ids": [
+        "chunk:30d145282314ab",
+        "chunk:5cd4db77f7113f",
+        "chunk:939be8fd85dc37",
+        "chunk:9556efc80f5676",
+        "chunk:cb439b92b8ebfc"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:5cd4db77f7113f",
+        "chunk:0431e8c3b84a3a",
+        "chunk:b94d0feca5da515083",
+        "chunk:786ae63abef0dce508",
+        "chunk:e8e975527a3bb3"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 13.24,
+      "top_results": [
+        {
+          "chunk_id": "chunk:5cd4db77f7113f",
+          "source_file": "examples/week9/docs/equipment/conveyor_notes.txt",
+          "source_type": "engineering_documentation",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.6510753631591797,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:0431e8c3b84a3a",
+          "source_file": "examples/week9/docs/equipment/conveyor_notes.txt",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5210833549499512,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:b94d0feca5da515083",
+          "source_file": "medium.jsonl#row4628",
+          "source_type": "parser_v2_summary",
+          "program_name": null,
+          "section_name": "Record summary",
+          "source_url": null,
+          "similarity": 0.4886689782142639,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:786ae63abef0dce508",
+          "source_file": "medium.jsonl#row4628",
+          "source_type": "plc_code",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.3839040696620941,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:e8e975527a3bb3",
+          "source_file": "examples/week9/Motor_Control.st",
+          "source_type": "engineering_entity_description",
+          "program_name": null,
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.47047099471092224,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-16",
+      "question": "What does CODESYS TON use PT for, and what preset is used by the CSV parser watchdog?",
+      "category": "Multi-source engineering questions",
+      "relevant_chunk_ids": [
+        "chunk:10ce08315203d0c928",
+        "chunk:4215b6ae47d916adce"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:4215b6ae47d916adce",
+        "chunk:49a018f2b16a852fe0",
+        "chunk:d8c998e72800b6fe1d",
+        "chunk:ab652706f53b09",
+        "chunk:cc30d6368ff9478998"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 26.7,
+      "top_results": [
+        {
+          "chunk_id": "chunk:4215b6ae47d916adce",
+          "source_file": "plc_ingestion/rag_v1/data/external/codesys_ton.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "CODESYS Standard Library — TON",
+          "source_url": "https://content.helpme-codesys.com/en/libs/Standard/3.5.22.0/Timer/TON.html",
+          "similarity": 0.576164186000824,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:49a018f2b16a852fe0",
+          "source_file": "Source/PLC_Programs/TELNET_LOG.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "TELNET_LOG",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.5216452479362488,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:d8c998e72800b6fe1d",
+          "source_file": "Source/PLC_Programs/CSV_PARSER_FILE.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "CSV_PARSER_FILE",
+          "section_name": "Function calls",
+          "source_url": null,
+          "similarity": 0.5114036798477173,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:ab652706f53b09",
+          "source_file": "Source/PLC_Programs/CSV_PARSER_FILE.ST",
+          "source_type": "plc_code",
+          "program_name": "CSV_PARSER_FILE",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4431978464126587,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:cc30d6368ff9478998",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "Siemens S7-1200 — Timer instructions",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/download/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.43171998858451843,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-17",
+      "question": "How does Siemens calculate timer elapsed time, and what does CODESYS ET report?",
+      "category": "Multi-source engineering questions",
+      "relevant_chunk_ids": [
+        "chunk:4215b6ae47d916adce",
+        "chunk:cc30d6368ff9478998"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:4215b6ae47d916adce",
+        "chunk:cc30d6368ff9478998",
+        "chunk:d0ca1346153baa",
+        "chunk:0065afd94f62c7",
+        "chunk:e4df4d0b8d82f5dbd7"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit_rate_at_5": 1,
+      "latency_ms": 17.64,
+      "top_results": [
+        {
+          "chunk_id": "chunk:4215b6ae47d916adce",
+          "source_file": "plc_ingestion/rag_v1/data/external/codesys_ton.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "CODESYS Standard Library — TON",
+          "source_url": "https://content.helpme-codesys.com/en/libs/Standard/3.5.22.0/Timer/TON.html",
+          "similarity": 0.4839460849761963,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:cc30d6368ff9478998",
+          "source_file": "plc_ingestion/rag_v1/data/external/siemens_s7_1200_timers.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "Siemens S7-1200 — Timer instructions",
+          "source_url": "https://support.industry.siemens.com/cs/attachments/download/36932465/s71200_system_manual_en-US_en-US.pdf",
+          "similarity": 0.6237667202949524,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:d0ca1346153baa",
+          "source_file": "Source/GEB/M_T/M_T.ST",
+          "source_type": "plc_code",
+          "program_name": "M_T_Block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.5069565176963806,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:0065afd94f62c7",
+          "source_file": "Source/PLC_Programs/M_T.ST",
+          "source_type": "plc_code",
+          "program_name": "M_T_Block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.48765748739242554,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:e4df4d0b8d82f5dbd7",
+          "source_file": "Source/GEB/M_TX/M_TX.ST",
+          "source_type": "plc_code",
+          "program_name": "M_TX_Block",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.46069973707199097,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "question_id": "RAGV1-HO-18",
+      "question": "How does PLCopen classify ST, and which function block type does the CSV parser instantiate?",
+      "category": "Multi-source engineering questions",
+      "relevant_chunk_ids": [
+        "chunk:246d91e4851009142e",
+        "chunk:538315b56acf7e233c"
+      ],
+      "retrieved_chunk_ids": [
+        "chunk:ab652706f53b09",
+        "chunk:505c7a7fd58dcc",
+        "chunk:246d91e4851009142e",
+        "chunk:9540bb0d91490f9620",
+        "chunk:11e6bc25e6d0592269"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit_rate_at_5": 1,
+      "latency_ms": 46.18,
+      "top_results": [
+        {
+          "chunk_id": "chunk:ab652706f53b09",
+          "source_file": "Source/PLC_Programs/CSV_PARSER_FILE.ST",
+          "source_type": "plc_code",
+          "program_name": "CSV_PARSER_FILE",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.4681645333766937,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:505c7a7fd58dcc",
+          "source_file": "Source/PLC_Programs/CSV_PARSER_FILE.ST",
+          "source_type": "plc_code",
+          "program_name": "program0",
+          "section_name": null,
+          "source_url": null,
+          "similarity": 0.42189085483551025,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:246d91e4851009142e",
+          "source_file": "plc_ingestion/rag_v1/data/external/plcopen_iec61131_3.md",
+          "source_type": "external_documentation",
+          "program_name": null,
+          "section_name": "PLCopen — IEC 61131-3 programming languages",
+          "source_url": "https://www.plcopen.org/standards/logic/iec-61131-3/",
+          "similarity": 0.5581309795379639,
+          "relevant": true
+        },
+        {
+          "chunk_id": "chunk:9540bb0d91490f9620",
+          "source_file": "Source/PLC_Programs/SEQUENCE_64.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "SEQUENCE_64_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.6614754796028137,
+          "relevant": false
+        },
+        {
+          "chunk_id": "chunk:11e6bc25e6d0592269",
+          "source_file": "Source/PLC_Programs/GEN_SQR.ST",
+          "source_type": "parser_v2_summary",
+          "program_name": "GEN_SQR_Block",
+          "section_name": "POU summary",
+          "source_url": null,
+          "similarity": 0.6571033596992493,
+          "relevant": false
+        }
+      ]
+    }
+  ]
+}
